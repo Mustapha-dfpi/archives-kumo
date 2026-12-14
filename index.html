@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archives du Village</title>
+<meta name="description" content="Les archives du village : casiers, fiches, gazette et chronologie, tenues par la section Journalisme &amp; Archives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link data-polices href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Shippori+Mincho+B1:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style id="css">
+:root{color-scheme:dark;--nuit:#120c08;--papier:#efe3c8;--encre:#1c1815;--sceau:#b5321e;--or:#e0b766;--rod:64px;--inset:24px;--pad:clamp(52px,6vw,76px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--nuit);color:#efe2c6;font:18px/1.5 'Cormorant Garamond',Georgia,serif;overflow-x:clip}
+body.ferme{overflow:hidden}
+button{font:inherit;color:inherit}
+a{color:#a3301d}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.jp,.tk,.wax,.disque,.pastille,.etiquette span,.plaque .k,.puce span{font-family:'Shippori Mincho B1','Yu Mincho','Hiragino Mincho ProN',serif}
+body:not(.edition) .ed{display:none!important}
+@keyframes flicker{0%,100%{opacity:.85}38%{opacity:1}44%{opacity:.68}62%{opacity:.95}}
+@keyframes pulse{50%{box-shadow:0 0 46px 6px rgba(214,80,50,.55)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeout{from{opacity:1}to{opacity:0}}
+@keyframes inkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* La salle */
+#piece{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease .85s,transform 2.4s cubic-bezier(.2,.7,.2,1) .65s}
+.open #piece{opacity:1;transform:none}
+.lamp{position:absolute;top:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(232,164,74,.26),transparent 65%);animation:flicker 4.2s ease-in-out infinite;pointer-events:none}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,214,150,.75);animation:mote 10s linear infinite;pointer-events:none}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(50px,-300px);opacity:0}}
+.mur{position:relative;max-width:1180px;margin:0 auto;padding:24px 16px 40px}
+.haut{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.out{min-height:44px;padding:0 18px;border:1px solid rgba(224,183,102,.6);border-radius:999px;background:transparent;color:#e8d5ae;font-size:17px;cursor:pointer}
+.out:hover{border-color:var(--or);color:#fff}
+.out[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a0f08}
+#signe,label[for=signe]{display:none}
+.outils .qui{font-style:normal;color:#f0dcb4}
+.onglets{display:flex;flex-wrap:wrap;gap:8px}
+#at-corps .sous{margin:10px 0 0;font-size:19px;line-height:1.2;font-weight:800}
+.tete{text-align:center}
+.sur{margin:0;font-size:16px;letter-spacing:.2em;color:#d9a55a}
+h1{margin:6px 0 0;font-size:clamp(40px,6vw,56px);line-height:1.05;font-weight:600;color:#f3e6c9}
+.intro{margin:10px auto 0;max-width:700px;font-size:21px;line-height:1.4;font-style:italic;color:#cdbb98}
+.outils{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:980px;margin:20px auto 0;padding:14px;border:1px dashed rgba(224,183,102,.6);border-radius:12px;background:rgba(26,15,8,.6)}
+.outils p{flex-basis:100%;margin:0 0 4px;text-align:center;font-size:17px;font-style:italic;color:#e0c48c}
+.outils label{font-size:16px;color:#d9a55a}
+#signe{width:200px;min-height:44px;padding:0 14px;border:1px solid rgba(224,183,102,.6);border-radius:999px;background:#1a0f08;color:#f3e6c9;font:16px 'Cormorant Garamond',Georgia,serif}
+.cherche{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:660px;margin:24px auto 0}
+#q{width:100%;min-height:52px;padding:0 22px;border:1px solid rgba(224,183,102,.6);border-radius:999px;background:rgba(26,15,8,.85);color:#f3e6c9;font:19px 'Cormorant Garamond',Georgia,serif}
+#q::placeholder{color:#a8977c}
+.compte{margin:0;font-size:16px;color:#a8977c}
+.resultats{max-width:900px;margin:10px auto 0}
+.r-n{margin:0 0 8px;text-align:center;font-size:17px;color:#cdbb98}
+.r-liste{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.r-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:10px 16px;border:0;border-left:4px solid var(--sceau);background:var(--papier);color:var(--encre);text-align:left;cursor:pointer;font-family:'Shippori Mincho B1',serif}
+.r-item:hover{background:#f7eedb}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 0}
+.puce{min-height:44px;padding:0 16px;border:1px solid rgba(224,183,102,.45);border-radius:999px;background:transparent;color:#e8d5ae;font-size:17px;cursor:pointer}
+.puce:hover{border-color:var(--or);color:#fff}
+.puce span{color:#d9a55a}
+.meuble{margin:22px auto 0;border:16px solid #3a2414;border-top-width:20px;background:#3a2414;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.aile{scroll-margin-top:12px}
+.etiquette{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;min-height:34px;margin:0;padding:2px 8px;background:#2a1a0f;border-top:1px solid #5a3a22;border-bottom:1px solid #1a0f08;font-size:16px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#e8d5ae;text-align:center}
+.etiquette span{font-size:17px;letter-spacing:0;color:#d9a55a}
+.crayon{min-height:44px;padding:0 14px;border:0;background:transparent;color:#d9a55a;font-size:15px;letter-spacing:0;text-transform:none;text-decoration:underline;cursor:pointer}
+.casiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:12px 0}
+.cub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;min-height:222px;padding:14px 10px;border:0;background:#160e08;box-shadow:inset 0 16px 30px rgba(0,0,0,.85);cursor:pointer;opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.open .cub{opacity:1;transform:none}
+.cub:focus-visible{outline:2px solid var(--or);outline-offset:-4px}
+.cub.neuf{justify-content:center;border:2px dashed rgba(224,183,102,.5);background:rgba(22,14,8,.5);box-shadow:none;color:#e8d5ae}
+.cub.neuf:hover{border-color:var(--or)}
+.plus{font-size:44px;line-height:1;color:#d9a55a}
+.vide{grid-column:1/-1;margin:0;padding:30px 0;text-align:center;font-style:italic;color:#a8977c}
+.pile{position:relative;display:block;width:128px;height:114px}
+.end{position:absolute;width:64px;height:64px;border-radius:50%;border:8px solid var(--c);background:radial-gradient(circle,#2a1a0f 0 6px,transparent 7px),repeating-radial-gradient(circle,#e3cfa6 0 2px,#c4aa7c 2px 4px);box-shadow:0 8px 14px rgba(0,0,0,.6);transition:transform .4s ease,box-shadow .4s ease,opacity .4s ease}
+.end.g{left:0;bottom:0}.end.d{right:0;bottom:0}.end.top{left:32px;bottom:50px}
+.cub:hover .top,.cub:focus-visible .top{transform:translateY(-6px) scale(1.16);box-shadow:0 0 0 3px var(--or),0 18px 26px rgba(0,0,0,.7)}
+.pris .top{opacity:0;transform:translateY(-36px)}
+.wax{position:absolute;right:-16px;bottom:-16px;width:30px;height:30px;border-radius:50%;background:var(--sceau);color:#f6e8d2;font-size:14px;font-weight:800;line-height:30px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.55);transition:box-shadow .4s ease}
+.cub:hover .wax,.cub:focus-visible .wax{box-shadow:0 0 16px 4px rgba(214,80,50,.75)}
+.tag{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;max-width:150px;padding:8px 8px 7px;background:#efe0bd;color:#2a1d12;box-shadow:0 6px 12px rgba(0,0,0,.55);transform-origin:50% -10px}
+.tag::before{content:"";position:absolute;top:-10px;left:50%;width:1px;height:10px;background:#cbb68f}
+.cub:hover .tag{animation:swing 1.3s ease}
+@keyframes swing{20%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(2deg)}}
+.tk{font-size:18px;line-height:1.1;color:#9e2b1d}
+.tt{font-size:18px;font-weight:700;line-height:1.15;text-align:center}
+.tc{margin-top:2px;font-size:13px;color:#5a4e40}
+.pied{margin-top:24px;text-align:center;font-size:17px;color:#cdbb98}
+.pied p{margin:4px 0}
+.exemple{font-style:italic;color:#a8977c}
+
+/* L'entrée : portes scellées */
+#entree{position:fixed;inset:0;z-index:10;pointer-events:none;--sy:max(220px,30vh)}
+.door{position:absolute;top:0;bottom:0;width:50%;z-index:1;pointer-events:auto;border:18px solid #2b1a0f;background-color:#ecd7a6;background-image:repeating-linear-gradient(90deg,transparent 0 88px,#2b1a0f 88px 94px),repeating-linear-gradient(0deg,transparent 0 112px,#2b1a0f 112px 118px);box-shadow:inset 0 0 160px rgba(214,140,50,.7);overflow:hidden;transition:transform 1.7s cubic-bezier(.7,0,.2,1) .35s,visibility 0s 0s}
+.dl{left:0}.dr{right:0}
+.open .door{visibility:hidden;transition:transform 1.7s cubic-bezier(.7,0,.2,1) .35s,visibility 0s 2.05s}
+.open .dl{transform:translateX(-101%)}.open .dr{transform:translateX(101%)}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,rgba(255,196,100,.38),transparent 70%);animation:flicker 3.4s ease-in-out infinite}
+.poignee{position:absolute;top:62%;width:22px;height:56px;margin-top:-28px;border-radius:11px;background:#2b1a0f;box-shadow:inset 0 0 0 4px #8a6a3a}
+.dl .poignee{right:26px}.dr .poignee{left:26px}
+.dglow{position:absolute;left:50%;top:var(--sy);width:120px;height:120px;margin-left:-60px;z-index:2;border-radius:50%;animation:pulse 2.6s ease-in-out infinite;transition:opacity .3s}
+.open .dglow{animation:none;opacity:0}
+.sg{position:absolute;top:var(--sy);width:250px;height:120px;z-index:2;transition:transform 1.7s cubic-bezier(.7,0,.2,1) .35s,opacity .5s ease 1.3s}
+.sgL{right:50%}.sgR{left:50%}
+.open .sgL{transform:translateX(-50vw);opacity:0}.open .sgR{transform:translateX(50vw);opacity:0}
+.bande-s{position:absolute;left:0;right:0;top:40px;height:40px;display:flex;align-items:center;background:var(--papier);border-top:2px solid #9a2a1c;border-bottom:2px solid #9a2a1c;box-shadow:0 6px 14px rgba(0,0,0,.45);font-size:20px;font-weight:800;color:#9a2a1c}
+.sgL .bande-s{clip-path:polygon(5% 0,100% 0,100% 100%,0 100%,3% 52%);padding-left:28px}
+.sgR .bande-s{clip-path:polygon(0 0,95% 0,97% 48%,100% 100%,0 100%);justify-content:flex-end;padding-right:28px}
+.moitie{position:absolute;top:0;width:120px;height:120px}
+.sgL .moitie{right:-60px;clip-path:polygon(0 0,53% 0,46% 28%,56% 50%,45% 74%,51% 100%,0 100%)}
+.sgR .moitie{left:-60px;clip-path:polygon(53% 0,100% 0,100% 100%,51% 100%,45% 74%,56% 50%,46% 28%)}
+.anime .moitie{animation:crack .35s ease}
+@keyframes crack{30%{transform:rotate(-5deg) scale(1.07)}65%{transform:rotate(4deg) scale(1.05)}}
+.disque{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:47% 53% 50% 50%;background:var(--sceau);box-shadow:inset 0 -6px 12px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.5);color:#f6e8d2;font-size:32px;font-weight:800;line-height:1.05}
+.sealhit{position:absolute;left:50%;top:var(--sy);width:120px;height:120px;margin-left:-60px;z-index:3;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto}
+.sealhit:focus-visible{outline-offset:6px}
+.open .sealhit{visibility:hidden}
+.gate{z-index:3;transition:opacity .8s ease,transform .9s ease,visibility 0s 0s}
+.open .gate{opacity:0;transform:translateY(-24px);visibility:hidden;transition:opacity .8s ease,transform .9s ease,visibility 0s .9s}
+.fronton{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.linteau{width:100%;height:56px;background:#2b1a0f;border-bottom:6px solid #1a0f08;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.fils{display:flex;gap:220px;height:34px}.fils span{width:2px;background:#1a0f08}
+.plaque{width:min(360px,calc(100% - 32px));padding:14px 20px 16px;background:#4a2f1a;border:3px solid #1a0f08;box-shadow:0 14px 30px rgba(0,0,0,.55);text-align:center}
+.plaque .k{margin:0;font-size:40px;font-weight:800;line-height:1.1;color:var(--or)}
+.plaque .n{margin:4px 0 0;font-size:17px;letter-spacing:.24em;text-transform:uppercase;color:#f0dcb4}
+.bas{position:absolute;left:16px;right:16px;bottom:max(40px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:12px}
+.bas p{margin:0;max-width:560px;padding:6px 16px;border-radius:14px;background:rgba(26,15,8,.82);font-size:17px;font-style:italic;color:#f0dcb4;text-align:center}
+.cta{min-height:50px;padding:0 32px;border:1px solid var(--or);border-radius:999px;background:rgba(26,15,8,.85);color:#f6e7c8;font-size:21px;font-weight:600;letter-spacing:.04em;cursor:pointer;pointer-events:auto;transition:background .3s,color .3s}
+.cta:hover{background:var(--or);color:#1a0f08}
+.flood{position:absolute;inset:0;z-index:4;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,210,130,.95),rgba(232,164,74,.3) 45%,transparent 78%)}
+.anime .flood{animation:flood 2.1s ease .35s forwards}
+@keyframes flood{0%{opacity:0}28%{opacity:.92}100%{opacity:0}}
+.instant,.instant *{transition:none!important;animation:none!important}
+.vite .stage,.vite .stage *{transition:none!important}
+.vite .fly,.vite .voile{animation-duration:0s!important}
+
+/* La lecture : le rouleau qui se déroule */
+#lecture{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:36px 16px;font-family:'Shippori Mincho B1','Yu Mincho',serif;color:var(--encre)}
+#lecture[hidden]{display:none}
+.voile{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(30,20,12,.8),rgba(8,5,3,.95) 75%);animation:fade .5s ease both}
+.lv .voile{animation:fadeout .55s ease both}
+.fly{position:relative;width:100%;max-width:1200px;outline:none;animation:pull .8s cubic-bezier(.2,.8,.2,1) both}
+.lv .fly{animation:push .55s ease-in both}
+@keyframes pull{from{opacity:0;transform:translateY(240px) scale(.3)}to{opacity:1;transform:none}}
+@keyframes push{from{opacity:1;transform:none}to{opacity:0;transform:translateY(240px) scale(.3)}}
+.stage{position:relative;height:min(780px,calc(100vh - 72px));height:min(780px,calc(100svh - 72px));transform:scale(.78);transition:transform 1.9s cubic-bezier(.65,0,.25,1)}
+.stage.un{transform:none}
+.rod{position:absolute;top:0;bottom:0;width:var(--rod);z-index:3;border-radius:calc(var(--rod) / 2) / 12px;background:linear-gradient(90deg,#7d6444,#cdb68c 22%,#f2e6cb 46%,#d6c197 68%,#6a5236);box-shadow:0 22px 44px rgba(0,0,0,.6);transition:left 1.9s cubic-bezier(.65,0,.25,1),right 1.9s cubic-bezier(.65,0,.25,1)}
+.rod::before,.rod::after{content:"";position:absolute;left:12px;width:40px;height:28px;border-radius:8px;background:linear-gradient(90deg,#1a110a,#5b3a22 45%,#24160c)}
+.rod::before{top:-24px}.rod::after{bottom:-24px}
+.rodL{left:calc(50% - var(--rod))}.un .rodL{left:-6px}
+.rodR{right:calc(50% - var(--rod))}.un .rodR{right:-6px}
+.paper{position:absolute;top:0;bottom:0;left:var(--inset);right:var(--inset);visibility:hidden;clip-path:inset(0 50% 0 50%);box-shadow:0 30px 60px rgba(0,0,0,.45);background-color:var(--papier);background-image:radial-gradient(circle at 18% 28%,rgba(140,100,50,.09),transparent 38%),radial-gradient(circle at 82% 72%,rgba(140,100,50,.08),transparent 42%);transition:clip-path 1.9s cubic-bezier(.65,0,.25,1),visibility 0s 1.9s}
+.un .paper{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path 1.9s cubic-bezier(.65,0,.25,1),visibility 0s}
+.bande{position:absolute;left:0;right:0;height:20px;background:#1f2a44}
+.bande.h{top:0;border-bottom:2px solid #c9a04a}.bande.b{bottom:0;border-top:2px solid #c9a04a}
+.texte{position:absolute;top:22px;bottom:22px;left:0;right:0;display:flex;flex-direction:column;gap:18px;padding:28px var(--pad);overflow:auto;overscroll-behavior:contain}
+.ink{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+.on .ink{opacity:1;transform:none}
+.enso{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s ease 1.3s}
+.on .enso{stroke-dashoffset:0}
+.cord{position:absolute;left:50%;top:50%;width:170px;height:34px;margin:-17px 0 0 -85px;z-index:4;display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s ease,opacity .7s ease}
+.cord span{display:block;height:7px;border-radius:4px;background:#9a2a1c;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.br .cord{transform:translateY(70px) scaleX(.5);opacity:0}
+.cachet{position:absolute;left:50%;top:50%;width:108px;height:108px;margin:-54px 0 0 -54px;z-index:5;border-radius:50%}
+.cachet.pulse{animation:pulse 2.6s ease-in-out infinite}
+.half{position:absolute;inset:0;transition:transform 1s cubic-bezier(.3,0,.6,1),opacity .9s ease}
+.hl{clip-path:polygon(0 0,53% 0,46% 28%,56% 50%,45% 74%,51% 100%,0 100%)}
+.hr{clip-path:polygon(53% 0,100% 0,100% 100%,51% 100%,45% 74%,56% 50%,46% 28%)}
+.cachet .disque{font-size:46px;line-height:1}
+.br .hl{transform:translate(-80px,170px) rotate(-40deg);opacity:0}
+.br .hr{transform:translate(80px,190px) rotate(34deg);opacity:0}
+
+/* Le contenu des rouleaux */
+.en-tete{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding-bottom:16px;border-bottom:1px solid rgba(28,24,21,.25)}
+.enso-wrap{position:relative;width:84px;height:84px;flex:none}
+.enso-wrap svg{position:absolute;inset:0}
+.pastille{position:absolute;inset:22px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--sceau);color:#f6e8d2;font-size:22px;font-weight:700}
+.titres{flex:1 1 300px}
+.cote{margin:0;font-size:14px;font-weight:700;color:#7a3a22}
+#lecture h2{margin:4px 0 0;font-size:clamp(30px,4vw,40px);line-height:1.08;font-weight:800;outline:none}
+.resume{margin:8px 0 0;max-width:680px;font-size:16px;line-height:1.6;color:#3d342b}
+.corps{flex:1 0 auto}
+.corps>*{animation:inkIn .5s ease both}
+.barre{display:flex;flex-wrap:wrap;gap:8px}
+.mini{min-height:44px;padding:0 16px;border:1px solid var(--encre);border-radius:999px;background:transparent;color:var(--encre);font-size:15px;cursor:pointer;transition:background .25s,color .25s}
+.mini:hover{background:var(--encre);color:var(--papier)}
+.mini.fort{background:var(--encre);color:var(--papier)}
+.mini.fort:hover{background:#3d342b}
+.danger{border-color:#9e2b1d;color:#9e2b1d}
+.danger:hover,.danger[data-arme]{background:#9e2b1d;color:#fff8ec}
+.note{margin:16px 0 0;font-size:15px;line-height:1.6;color:#4a3f33}
+.liste{display:grid;margin:0;padding:0;list-style:none}
+.liste>li{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(28,24,21,.18)}
+.liste>li:last-child{border-bottom:0}
+.item{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:44px;padding:12px 8px;border:0;background:none;text-align:left;cursor:pointer;transition:background .25s}
+.item:hover{background:rgba(181,50,30,.06)}
+.it{font-size:20px;font-weight:700;line-height:1.25}
+.item:hover .it,.r-item:hover .it{color:#8c2414}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:#5a4e40}
+.ex{font-size:15px;line-height:1.55;color:#3d342b}
+.ordre{display:flex;gap:4px;flex:none}
+.ordre button{width:44px;height:44px;border:1px solid rgba(28,24,21,.35);border-radius:8px;background:transparent;cursor:pointer}
+.ordre button:hover{background:var(--encre);color:var(--papier)}
+.badge{display:inline-block;padding:1px 10px;border-radius:999px;background:#2f5550;color:#fff8ec;font-size:13px;font-weight:700;line-height:1.6}
+.b1{background:#8a5a12}.b2{background:#9e2b1d}.b3{background:#5a2f4a}.b4{background:#3d342b}
+.acces{display:inline-block;padding:1px 10px;border:1px solid;border-radius:999px;font-size:13px;font-weight:700;line-height:1.6}
+.a-res{color:#7a4f0e;border-color:#7a4f0e}.a-sec{color:#fff6e8;background:#9e2b1d;border-color:#9e2b1d}
+.une-l{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:10px;border-bottom:2px solid var(--encre)}
+.une-l .it{font-size:clamp(26px,3.2vw,34px);line-height:1.15}
+.une-l .ex{font-size:17px;line-height:1.65}
+.affiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin:0;padding:8px 4px;list-style:none}
+.affiches>li{display:flex;flex-direction:column;align-items:center;gap:6px}
+.affiche{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:44px;padding:18px 14px;border:2px solid #3d2a18;background:#e6d4ab;box-shadow:0 8px 16px rgba(0,0,0,.2);text-align:center;cursor:pointer;transform:rotate(-.8deg);transition:transform .3s,box-shadow .3s}
+.affiches>li:nth-child(even) .affiche{transform:rotate(.9deg)}
+.affiche:hover,.affiches>li:nth-child(even) .affiche:hover{transform:translateY(-4px);box-shadow:0 14px 24px rgba(0,0,0,.25)}
+.aff-t{font-size:15px;font-weight:800;color:#9e2b1d}
+.aff-n{font-size:24px;font-weight:800;line-height:1.15}
+.aff-l{font-size:14px;color:#3d342b}
+.affiche .meta{justify-content:center}
+.frise{position:relative;display:flex;flex-wrap:wrap;gap:24px;margin:0;padding:20px 0 0;list-style:none}
+.frise::before{content:"";position:absolute;top:27px;left:0;right:0;height:2px;background:var(--encre)}
+.frise>li{position:relative;flex:1 1 220px}
+.pt{display:block;width:16px;height:16px;border-radius:50%;background:var(--papier);border:3px solid var(--papier);box-shadow:0 0 0 2px var(--encre)}
+.pt.plein{background:var(--sceau)}
+.quand{margin:14px 0 2px;font-size:24px;font-weight:800}
+.quoi-b{min-height:44px;padding:0;border:0;background:none;font-size:18px;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:rgba(28,24,21,.35);text-underline-offset:4px;cursor:pointer}
+.quoi-b:hover{color:#8c2414}
+.det{margin:2px 0 0;font-size:15px;line-height:1.6;color:#3d342b}
+.lien{min-height:44px;padding:0;border:0;background:none;color:#a3301d;font-size:15px;font-weight:700;text-align:left;text-decoration:underline;cursor:pointer}
+.lien:hover{color:#6e1f12}
+.vide-r{padding:34px 0;text-align:center}
+.vide-r p{margin:0 0 12px;font-size:18px}
+.nav-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.fiche{max-width:900px}
+.f-titre{margin:4px 0 14px;font-size:clamp(26px,3.4vw,36px);line-height:1.12;font-weight:800;outline:none}
+.carac{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 24px;margin:0 0 6px;padding:14px 0;border-top:1px solid rgba(28,24,21,.25);border-bottom:1px solid rgba(28,24,21,.25)}
+.carac dt{font-size:13px;font-weight:700;color:#7a3a22}
+.carac dd{margin:2px 0 0;font-size:17px}
+.bloc{margin-top:18px}
+.bloc h4{margin:0 0 6px;font-size:16px;font-weight:800;color:#7a3a22}
+.bloc p,.colonnes p,.lead p{margin:0 0 10px;font-size:17px;line-height:1.75;color:#2e2720}
+.puces{margin:0;padding-left:1.2em}
+.puces li{margin:3px 0;font-size:17px;line-height:1.6}
+.meta-a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 14px;font-size:15px;color:#5a4e40}
+.lead p{font-size:19px;font-style:italic;color:#3d342b}
+.colonnes{column-width:300px;column-gap:40px;margin-top:10px}
+.officiel{padding:22px 24px;border:4px double var(--encre);background:rgba(255,250,238,.45)}
+.officiel .f-titre{margin-top:0}
+.tampon{float:right;margin:0 0 12px 16px;padding:6px 14px;border:3px solid #a3301d;border-radius:6px;color:#a3301d;font-size:19px;font-weight:800;transform:rotate(7deg)}
+.avis-p{max-width:580px;margin:0 auto;padding:26px 24px;border:3px solid #3d2a18;background:#e6d4ab;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.avis-p .meta{justify-content:center;margin-bottom:14px}
+.avis-p .carac,.avis-p .bloc{text-align:left}
+.signature{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:22px 0 0;padding-top:12px;border-top:1px dotted rgba(28,24,21,.4);font-size:14px;color:#5a4e40}
+.scelle{display:flex;align-items:center;gap:16px;padding:18px;border:1px dashed #9e2b1d}
+.scelle p{margin:0;font-size:17px}
+.sceau-p{position:relative;inset:auto;flex:none;width:64px;height:64px;font-size:28px}
+.scelle>div{flex:1}
+.ouvrir{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ouvrir input{flex:1 1 180px;min-height:44px;padding:8px 12px;border:1px solid rgba(28,24,21,.45);border-radius:4px;background:#fbf6e9;color:var(--encre);font:16px 'Shippori Mincho B1','Yu Mincho',serif}
+.faux{margin:8px 0 0;color:#9e2b1d;font-size:15px;font-weight:700}
+.faux:empty{display:none}
+.scelle.non{animation:non .4s ease}
+@keyframes non{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.scelle.oui .sceau-p{animation:brise .6s ease forwards}
+@keyframes brise{40%{transform:rotate(-14deg) scale(1.12)}100%{transform:rotate(30deg) scale(.3);opacity:0}}
+.fin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid rgba(28,24,21,.25);font-size:14px;color:#5a4e40}
+.ghost{min-height:44px;padding:0 20px;border:1px solid var(--encre);border-radius:999px;background:transparent;color:var(--encre);font-size:15px;cursor:pointer;transition:background .3s,color .3s}
+.ghost:hover{background:var(--encre);color:var(--papier)}
+
+/* L'atelier : formulaires des archivistes */
+#lecture,#atelier{color-scheme:light}
+#atelier{width:min(760px,calc(100% - 20px));max-height:calc(100% - 24px);padding:0;border:0;border-radius:8px;background:var(--papier);color:var(--encre);font-family:'Shippori Mincho B1','Yu Mincho',serif;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#atelier::backdrop{background:rgba(8,5,3,.8)}
+#forme{display:flex;flex-direction:column;gap:14px;padding:24px clamp(16px,4vw,32px) 0}
+#at-titre{margin:0;font-size:clamp(24px,3vw,30px);line-height:1.1;font-weight:800}
+#at-corps{display:flex;flex-direction:column;gap:14px}
+.ch{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;border:0}
+.ch>label,.ch>legend{padding:0;font-size:15px;font-weight:700;color:#7a3a22}
+.aide{margin:0;font-size:14px;line-height:1.5;color:#5a4e40}
+#forme input:not([type=radio]),#forme select,#forme textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid rgba(28,24,21,.45);border-radius:4px;background:#fbf6e9;color:var(--encre);font:16px/1.5 'Shippori Mincho B1','Yu Mincho',serif}
+#forme textarea{resize:vertical}
+#forme [hidden]{display:none}
+.lien-i{min-height:44px;padding:0;border:0;background:none;color:#a3301d;font-size:15px;font-weight:700;text-align:left;text-decoration:underline;cursor:pointer}
+.actions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px calc(-1 * clamp(16px,4vw,32px)) 0;padding:14px clamp(16px,4vw,32px);border-top:1px solid rgba(28,24,21,.25);background:#e6d8b8}
+.actions .esp{flex:1}
+.plein{min-height:44px;padding:0 22px;border:1px solid var(--encre);border-radius:999px;background:var(--encre);color:var(--papier);font-size:16px;cursor:pointer}
+.plein:hover{background:#3d342b}
+.plein:disabled,.mini:disabled,.ghost:disabled{opacity:.55;cursor:default}
+#at-err{margin:0;color:#9e2b1d;font-weight:700}
+#at-err:empty{display:none}
+.couleurs{display:flex;flex-wrap:wrap;gap:8px}
+.couleurs label{position:relative;width:44px;height:44px;border-radius:50%;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+.couleurs input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.couleurs label:has(input:checked){box-shadow:0 0 0 3px var(--papier),0 0 0 5px var(--encre)}
+.couleurs label:has(input:focus-visible){outline:2px solid var(--sceau);outline-offset:5px}
+.styles{display:grid;gap:6px}
+.styles label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 10px;border:1px solid rgba(28,24,21,.25);border-radius:6px;font-size:15px;cursor:pointer}
+.styles label:has(input:checked){border-color:var(--encre);background:#fbf6e9}
+.styles input{flex:none;width:20px;height:20px;margin:2px 0 0}
+.styles b{display:block;font-size:16px}
+.m-champs{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.r-champ{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px;border:1px solid rgba(28,24,21,.2);border-radius:6px;background:#f6edd8}
+.r-champ .opt,.r-date{grid-column:1/-1}
+.r-date{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;color:#3d342b;cursor:pointer}
+.r-date input,.sans-date input{width:18px;height:18px;margin:0}
+.sans-date{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.r-btn{display:flex;gap:4px}
+.r-btn button{width:44px;height:44px;border:1px solid rgba(28,24,21,.4);border-radius:6px;background:transparent;cursor:pointer}
+.r-btn button:hover{background:var(--encre);color:var(--papier)}
+.tableau{display:grid;margin:0;padding:0;list-style:none}
+.tableau>li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:10px 0;border-bottom:1px solid rgba(28,24,21,.18)}
+.tableau b{font-size:17px}
+#bandeau{position:fixed;left:50%;bottom:20px;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:calc(100% - 24px);padding:10px 18px;border:1px solid var(--or);border-radius:14px;background:#1a0f08;color:#f6e7c8;box-shadow:0 10px 30px rgba(0,0,0,.6);transform:translateX(-50%)}
+#bandeau[hidden]{display:none}
+#bandeau p{margin:0;font-size:17px}
+#bandeau .mini{border-color:var(--or);color:#f6e7c8}
+#bandeau .mini:hover{background:var(--or);color:#1a0f08}
+
+@media(max-width:600px){
+:root{--rod:40px;--inset:10px;--pad:40px}
+#lecture{padding:32px 8px}
+.rod::before,.rod::after{left:6px;width:28px}
+.texte{padding-top:22px}
+.casiers{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.cub{min-height:196px}
+.pile{transform:scale(.86);transform-origin:50% 100%}
+.liste>li,.une-l{flex-wrap:wrap}
+.ordre{margin-left:auto}
+.r-champ{grid-template-columns:minmax(0,1fr)}
+.r-btn{justify-content:flex-end}
+.officiel{padding:16px 14px}
+.tampon{float:none;display:inline-block;margin:0 0 10px}
+.scelle{flex-direction:column;text-align:center}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body class="ferme">
+<template id="gabarit">
+<div id="lieu">
+
+<main id="piece" inert>
+<div class="lamp" aria-hidden="true" style="left:-140px"></div>
+<div class="lamp" aria-hidden="true" style="right:-140px;animation-delay:1.3s"></div>
+<span class="mote" aria-hidden="true" style="left:18%;top:70%"></span>
+<span class="mote" aria-hidden="true" style="left:32%;top:85%;animation-delay:2s"></span>
+<span class="mote" aria-hidden="true" style="left:54%;top:78%;animation-delay:4.5s"></span>
+<span class="mote" aria-hidden="true" style="left:71%;top:88%;animation-delay:1.2s"></span>
+<span class="mote" aria-hidden="true" style="left:84%;top:66%;animation-delay:6s"></span>
+<div class="mur">
+<div class="haut">
+<button type="button" class="out" id="mode" data-act="mode" aria-pressed="false" hidden>Mode archiviste</button>
+<button type="button" class="out" id="refermer">Refermer les portes</button>
+</div>
+<header class="tete">
+<p class="sur"><span class="jp" aria-hidden="true">書庫</span> · <span data-section></span></p>
+<h1>La salle des archives</h1>
+<p class="intro" id="accueil"></p>
+</header>
+<div class="outils ed" id="outils">
+<p>Mode archiviste : ajoute, modifie ou range les fiches. Chaque enregistrement met la page à jour pour tout le monde.</p>
+<label for="signe">Ton nom d'archiviste</label>
+<input id="signe" autocomplete="off" placeholder="Ton nom dans le jeu">
+<button type="button" class="out" data-act="types">Types d'information</button>
+<button type="button" class="out" data-act="aile">Nouvelle aile</button>
+<button type="button" class="out" data-act="reglages">Réglages</button>
+<button type="button" class="out" data-act="corbeille">Corbeille (<span id="nb-corb">0</span>)</button>
+<button type="button" class="out" data-act="journal">Journal</button>
+</div>
+<div class="cherche">
+<label class="vh" for="q">Chercher dans les archives</label>
+<input id="q" type="search" autocomplete="off" placeholder="Chercher un nom, un clan, une mission…">
+<p class="compte" id="compte"></p>
+</div>
+<div class="resultats" id="resultats" aria-live="polite"></div>
+<nav class="nav" id="nav" aria-label="Ailes de la salle"></nav>
+<div class="meuble" id="meuble"></div>
+<footer class="pied">
+<p><span data-section></span> · archives mises à jour le <span id="maj"></span></p>
+<p>Pour déposer un document ou demander l'accès à une pièce, adresse-toi à un membre de la section.</p>
+<p class="exemple">Les fiches déjà rangées sont des exemples : les archivistes peuvent les modifier ou les supprimer.</p>
+</footer>
+</div>
+</main>
+
+<div id="entree">
+<div class="door dl" aria-hidden="true"><div class="glow"></div><span class="poignee"></span></div>
+<div class="door dr" aria-hidden="true"><div class="glow" style="animation-delay:.8s"></div><span class="poignee"></span></div>
+<span class="dglow" aria-hidden="true"></span>
+<div class="sg sgL" aria-hidden="true">
+<span class="bande-s jp">封</span>
+<span class="moitie"><span class="disque"><span>記</span><span>録</span></span></span>
+</div>
+<div class="sg sgR" aria-hidden="true">
+<span class="bande-s jp">封</span>
+<span class="moitie"><span class="disque"><span>記</span><span>録</span></span></span>
+</div>
+<button type="button" class="sealhit" id="sceau" aria-label="Briser le sceau et entrer dans la salle"></button>
+<div class="gate fronton">
+<div class="linteau"></div>
+<div class="fils" aria-hidden="true"><span></span><span></span></div>
+<div class="plaque">
+<p class="k" aria-hidden="true">書庫</p>
+<p class="n" id="plaque-n"></p>
+</div>
+</div>
+<div class="gate bas">
+<button type="button" class="cta" id="entrer">Briser le sceau et entrer</button>
+<p><span data-section></span> · salle ouverte à tous les habitants</p>
+</div>
+<div class="flood" aria-hidden="true"></div>
+</div>
+
+</div>
+
+<div id="lecture" hidden>
+<div class="voile"></div>
+<div class="fly" id="fly" role="dialog" aria-modal="true" aria-labelledby="titre-rouleau" tabindex="-1">
+<div class="stage" id="stage">
+<div class="paper">
+<div class="bande h"></div>
+<div class="bande b"></div>
+<div class="texte" id="texte"></div>
+</div>
+<div class="rod rodL" aria-hidden="true"></div>
+<div class="rod rodR" aria-hidden="true"></div>
+<div class="cord" aria-hidden="true"><span></span><span></span></div>
+<div class="cachet" id="cachet" aria-hidden="true">
+<span class="half hl"><span class="disque" id="k1"></span></span>
+<span class="half hr"><span class="disque" id="k2"></span></span>
+</div>
+</div>
+</div>
+</div>
+
+<dialog id="atelier" aria-labelledby="at-titre">
+<form id="forme" novalidate>
+<h2 id="at-titre"></h2>
+<div id="at-corps"></div>
+<p id="at-err" role="alert"></p>
+<div class="actions">
+<button type="button" class="mini danger" id="at-suppr" hidden>Supprimer</button>
+<span class="esp"></span>
+<button type="button" class="ghost" id="at-annuler">Annuler</button>
+<button type="submit" class="plein" id="at-ok">Enregistrer</button>
+</div>
+</form>
+</dialog>
+
+<div id="bandeau" role="status" aria-live="polite" hidden></div>
+</template>
+<script type="application/json" id="donnees">
+{
+ "v": 2,
+ "rev": 1,
+ "maj": "2026-12-13",
+ "reglages": {"nom": "Archives du Village", "section": "Section Presse & Archives", "accueil": "Chaque rouleau est scellé. Tirez-en un : le sceau se brise et il se déroule."},
+ "ailes": [
+  {"id": "conseil", "nom": "Aile du Conseil", "k": "議"},
+  {"id": "habitants", "nom": "Aile des Habitants", "k": "民"},
+  {"id": "missions", "nom": "Aile des Missions", "k": "任"},
+  {"id": "savoir", "nom": "Aile du Savoir", "k": "知"},
+  {"id": "histoire", "nom": "Aile de l'Histoire", "k": "史"},
+  {"id": "presse", "nom": "Aile de la Presse", "k": "報"}
+ ],
+ "modeles": [
+  {"id": "article", "nom": "Article de presse", "style": "article", "date": "date", "champs": [{"id": "titre", "nom": "Titre", "type": "court"}, {"id": "rubrique", "nom": "Rubrique", "type": "choix", "options": ["Actualité", "Conseil", "Missions", "Portrait", "Enquête", "Culture", "Appel"]}, {"id": "numero", "nom": "Numéro", "type": "court"}, {"id": "date", "nom": "Date de parution", "type": "court"}, {"id": "auteur", "nom": "Signé", "type": "court"}, {"id": "chapeau", "nom": "Chapeau", "type": "long"}, {"id": "texte", "nom": "Texte", "type": "long"}]},
+  {"id": "habitant", "nom": "Fiche d'habitant", "style": "fiche", "date": "", "champs": [{"id": "nom", "nom": "Nom", "type": "court"}, {"id": "rang", "nom": "Rang ou titre", "type": "court"}, {"id": "clan", "nom": "Clan ou famille", "type": "court"}, {"id": "statut", "nom": "Statut", "type": "choix", "options": ["Actif", "En mission", "Absent", "Disparu", "Décédé"]}, {"id": "arrivee", "nom": "Arrivé au village", "type": "court"}, {"id": "description", "nom": "Description", "type": "long"}, {"id": "faits", "nom": "Faits notables", "type": "liste"}]},
+  {"id": "mission", "nom": "Rapport de mission", "style": "officiel", "date": "date", "champs": [{"id": "intitule", "nom": "Intitulé", "type": "court"}, {"id": "resultat", "nom": "Résultat", "type": "choix", "options": ["Réussie", "En cours", "Échouée", "Annulée"]}, {"id": "rang", "nom": "Rang", "type": "choix", "options": ["D", "C", "B", "A", "S"]}, {"id": "date", "nom": "Date", "type": "court"}, {"id": "commanditaire", "nom": "Commanditaire", "type": "court"}, {"id": "equipe", "nom": "Équipe", "type": "liste"}, {"id": "rapport", "nom": "Rapport", "type": "long"}]},
+  {"id": "demande", "nom": "Demande de mission", "style": "avis", "date": "", "champs": [{"id": "titre", "nom": "Mission demandée", "type": "court"}, {"id": "etat", "nom": "État", "type": "choix", "options": ["Ouverte", "Prise", "Terminée"]}, {"id": "rang", "nom": "Rang", "type": "choix", "options": ["D", "C", "B", "A", "S"]}, {"id": "recompense", "nom": "Récompense", "type": "court"}, {"id": "demandeur", "nom": "Demandeur", "type": "court"}, {"id": "details", "nom": "Détails", "type": "long"}]},
+  {"id": "evenement", "nom": "Événement daté", "style": "chrono", "date": "quand", "champs": [{"id": "titre", "nom": "Titre", "type": "court"}, {"id": "quand", "nom": "Date ou période", "type": "court"}, {"id": "lieu", "nom": "Lieu", "type": "court"}, {"id": "recit", "nom": "Récit", "type": "long"}, {"id": "lien", "nom": "Rouleau lié", "type": "casier"}]},
+  {"id": "decret", "nom": "Décret ou loi", "style": "officiel", "date": "date", "champs": [{"id": "titre", "nom": "Titre", "type": "court"}, {"id": "statut", "nom": "Statut", "type": "choix", "options": ["En vigueur", "En débat", "Abrogé"]}, {"id": "numero", "nom": "Numéro", "type": "court"}, {"id": "date", "nom": "Date", "type": "court"}, {"id": "emetteur", "nom": "Émis par", "type": "court"}, {"id": "texte", "nom": "Texte", "type": "long"}]},
+  {"id": "seance", "nom": "Procès-verbal de séance", "style": "officiel", "date": "date", "champs": [{"id": "objet", "nom": "Objet de la séance", "type": "court"}, {"id": "date", "nom": "Séance du", "type": "court"}, {"id": "presents", "nom": "Présents", "type": "liste"}, {"id": "decisions", "nom": "Décisions", "type": "liste"}, {"id": "compte", "nom": "Compte rendu", "type": "long"}]},
+  {"id": "annonce", "nom": "Annonce publique", "style": "article", "date": "date", "champs": [{"id": "titre", "nom": "Titre", "type": "court"}, {"id": "date", "nom": "Date", "type": "court"}, {"id": "emetteur", "nom": "De la part de", "type": "court"}, {"id": "texte", "nom": "Texte", "type": "long"}]},
+  {"id": "traite", "nom": "Traité ou alliance", "style": "officiel", "date": "date", "champs": [{"id": "titre", "nom": "Titre", "type": "court"}, {"id": "statut", "nom": "Statut", "type": "choix", "options": ["En vigueur", "Rompu", "Expiré"]}, {"id": "date", "nom": "Signé le", "type": "court"}, {"id": "parties", "nom": "Parties", "type": "liste"}, {"id": "clauses", "nom": "Clauses", "type": "liste"}]},
+  {"id": "clan", "nom": "Clan ou organisation", "style": "fiche", "date": "", "champs": [{"id": "nom", "nom": "Nom", "type": "court"}, {"id": "embleme", "nom": "Emblème", "type": "court"}, {"id": "chef", "nom": "Chef", "type": "court"}, {"id": "specialite", "nom": "Spécialité", "type": "court"}, {"id": "statut", "nom": "Statut", "type": "choix", "options": ["Actif", "En exil", "Dissous"]}, {"id": "membres", "nom": "Membres connus", "type": "liste"}, {"id": "histoire", "nom": "Histoire", "type": "long"}]},
+  {"id": "avis", "nom": "Avis de recherche", "style": "avis", "date": "", "champs": [{"id": "nom", "nom": "Nom ou surnom", "type": "court"}, {"id": "statut", "nom": "Statut", "type": "choix", "options": ["En fuite", "Capturé", "Gracié", "Mort"]}, {"id": "prime", "nom": "Prime", "type": "court"}, {"id": "motif", "nom": "Recherché pour", "type": "court"}, {"id": "vu", "nom": "Vu pour la dernière fois", "type": "court"}, {"id": "signalement", "nom": "Signalement", "type": "long"}]},
+  {"id": "lieu", "nom": "Lieu", "style": "fiche", "date": "", "champs": [{"id": "nom", "nom": "Nom", "type": "court"}, {"id": "region", "nom": "Quartier ou région", "type": "court"}, {"id": "genre", "nom": "Genre", "type": "choix", "options": ["Quartier", "Bâtiment", "Forêt", "Montagne", "Rivière", "Ruines", "Frontière", "Autre"]}, {"id": "surete", "nom": "Sûreté", "type": "choix", "options": ["Sûr", "Surveillé", "Dangereux", "Interdit"]}, {"id": "description", "nom": "Description", "type": "long"}, {"id": "histoire", "nom": "Histoire du lieu", "type": "long"}]},
+  {"id": "technique", "nom": "Technique ou savoir", "style": "fiche", "date": "", "champs": [{"id": "nom", "nom": "Nom", "type": "court"}, {"id": "ecole", "nom": "École ou élément", "type": "court"}, {"id": "rang", "nom": "Rang", "type": "choix", "options": ["D", "C", "B", "A", "S", "Interdite"]}, {"id": "utilisateurs", "nom": "Utilisateurs connus", "type": "liste"}, {"id": "description", "nom": "Description", "type": "long"}]},
+  {"id": "objet", "nom": "Objet ou relique", "style": "fiche", "date": "", "champs": [{"id": "nom", "nom": "Nom", "type": "court"}, {"id": "etat", "nom": "État", "type": "choix", "options": ["Intact", "Endommagé", "Scellé", "Perdu"]}, {"id": "origine", "nom": "Origine", "type": "court"}, {"id": "detenteur", "nom": "Détenteur actuel", "type": "court"}, {"id": "description", "nom": "Description", "type": "long"}]},
+  {"id": "creature", "nom": "Créature", "style": "fiche", "date": "", "champs": [{"id": "nom", "nom": "Nom", "type": "court"}, {"id": "danger", "nom": "Danger", "type": "choix", "options": ["Inoffensive", "Méfiance", "Dangereuse", "Mortelle"]}, {"id": "habitat", "nom": "Habitat", "type": "court"}, {"id": "description", "nom": "Description", "type": "long"}, {"id": "conseils", "nom": "En cas de rencontre", "type": "liste"}]},
+  {"id": "examen", "nom": "Examen ou épreuve", "style": "officiel", "date": "date", "champs": [{"id": "titre", "nom": "Épreuve", "type": "court"}, {"id": "date", "nom": "Date", "type": "court"}, {"id": "jury", "nom": "Jury", "type": "court"}, {"id": "recus", "nom": "Reçus", "type": "liste"}, {"id": "recales", "nom": "Recalés", "type": "liste"}, {"id": "notes", "nom": "Notes du jury", "type": "long"}]},
+  {"id": "temoignage", "nom": "Rumeur ou témoignage", "style": "article", "date": "date", "champs": [{"id": "titre", "nom": "Titre", "type": "court"}, {"id": "fiabilite", "nom": "Fiabilité", "type": "choix", "options": ["Vérifiée", "Probable", "Douteuse", "Démentie"]}, {"id": "date", "nom": "Entendu le", "type": "court"}, {"id": "source", "nom": "Source", "type": "court"}, {"id": "recit", "nom": "Récit", "type": "long"}]},
+  {"id": "lettre", "nom": "Lettre", "style": "article", "date": "date", "champs": [{"id": "objet", "nom": "Objet", "type": "court"}, {"id": "de", "nom": "De", "type": "court"}, {"id": "a", "nom": "À", "type": "court"}, {"id": "date", "nom": "Date", "type": "court"}, {"id": "texte", "nom": "Lettre", "type": "long"}]},
+  {"id": "legende", "nom": "Légende ou conte", "style": "article", "date": "", "champs": [{"id": "titre", "nom": "Titre", "type": "court"}, {"id": "origine", "nom": "Origine", "type": "court"}, {"id": "conteur", "nom": "Raconté par", "type": "court"}, {"id": "recit", "nom": "Récit", "type": "long"}, {"id": "morale", "nom": "Morale", "type": "court"}]},
+  {"id": "memorial", "nom": "Mémorial", "style": "fiche", "date": "dates", "champs": [{"id": "nom", "nom": "Nom", "type": "court"}, {"id": "dates", "nom": "Dates", "type": "court"}, {"id": "circonstances", "nom": "Circonstances", "type": "court"}, {"id": "hommage", "nom": "Hommage", "type": "long"}]},
+  {"id": "page", "nom": "Page libre", "style": "article", "date": "", "champs": [{"id": "titre", "nom": "Titre", "type": "court"}, {"id": "texte", "nom": "Texte", "type": "long"}]}
+ ],
+ "casiers": [
+  {"id": "decrets", "aile": "conseil", "nom": "Décrets & lois", "k": "法", "couleur": "#2c3a5e", "modele": "decret", "resume": "Les lois du village et les décrets du conseil, en vigueur ou abrogés."},
+  {"id": "seances", "aile": "conseil", "nom": "Séances du conseil", "k": "議", "couleur": "#3a2f5e", "modele": "seance", "resume": "Le procès-verbal de chaque séance : qui était là, ce qui a été décidé."},
+  {"id": "annonces", "aile": "conseil", "nom": "Annonces publiques", "k": "告", "couleur": "#a3772c", "modele": "annonce", "resume": "Les avis affichés sur la place du village."},
+  {"id": "traites", "aile": "conseil", "nom": "Traités & alliances", "k": "盟", "couleur": "#5a2f4a", "modele": "traite", "resume": "Les accords passés avec les villages voisins et les clans."},
+  {"id": "habitants", "aile": "habitants", "nom": "Registre des habitants", "k": "民", "couleur": "#2f5550", "modele": "habitant", "resume": "Une fiche par habitant : rang, clan, statut et faits notables."},
+  {"id": "clans", "aile": "habitants", "nom": "Clans & familles", "k": "家", "couleur": "#4d5a2c", "modele": "clan", "resume": "Chaque clan, son chef, ses membres et son histoire."},
+  {"id": "organisations", "aile": "habitants", "nom": "Organisations & guildes", "k": "団", "couleur": "#6b4423", "modele": "clan", "resume": "Les groupes qui ne sont pas des familles : guildes, ordres, bandes."},
+  {"id": "recherches", "aile": "habitants", "nom": "Avis de recherche", "k": "賞", "couleur": "#7a1f14", "modele": "avis", "resume": "Les personnes recherchées par le village, et la prime offerte."},
+  {"id": "tableau", "aile": "missions", "nom": "Tableau des demandes", "k": "依", "couleur": "#5a3a1e", "modele": "demande", "resume": "Les missions demandées par les habitants, en attente d'une équipe."},
+  {"id": "missions", "aile": "missions", "nom": "Rapports de mission", "k": "任", "couleur": "#9e2b1d", "modele": "mission", "resume": "Les rapports rendus au retour de chaque mission."},
+  {"id": "expeditions", "aile": "missions", "nom": "Expéditions", "k": "旅", "couleur": "#3d5a3a", "modele": "mission", "resume": "Les voyages au-delà des frontières, et ce qu'on y a trouvé."},
+  {"id": "examens", "aile": "missions", "nom": "Examens & épreuves", "k": "試", "couleur": "#2c3a5e", "modele": "examen", "resume": "Les épreuves de rang : dates, jury, reçus et recalés."},
+  {"id": "techniques", "aile": "savoir", "nom": "Techniques & savoirs", "k": "術", "couleur": "#3a2f5e", "modele": "technique", "resume": "Les techniques connues, leur rang et ceux qui les maîtrisent."},
+  {"id": "lieux", "aile": "savoir", "nom": "Lieux & cartes", "k": "地", "couleur": "#3d5a3a", "modele": "lieu", "resume": "Quartiers, forêts, ruines et frontières, avec leurs dangers."},
+  {"id": "bestiaire", "aile": "savoir", "nom": "Bestiaire", "k": "獣", "couleur": "#5a3a1e", "modele": "creature", "resume": "Les créatures croisées autour du village, et comment leur échapper."},
+  {"id": "reliques", "aile": "savoir", "nom": "Objets & reliques", "k": "宝", "couleur": "#a3772c", "modele": "objet", "resume": "Armes, rouleaux et objets rares : leur origine et qui les détient."},
+  {"id": "chronologie", "aile": "histoire", "nom": "Chronologie", "k": "暦", "couleur": "#5a2f4a", "modele": "evenement", "resume": "Les grandes dates du village, chacune reliée au rouleau qui la raconte."},
+  {"id": "batailles", "aile": "histoire", "nom": "Guerres & batailles", "k": "戦", "couleur": "#7a1f14", "modele": "evenement", "resume": "Les combats qui ont marqué le village, dans l'ordre."},
+  {"id": "legendes", "aile": "histoire", "nom": "Légendes & contes", "k": "伝", "couleur": "#3a2f5e", "modele": "legende", "resume": "Ce que les anciens racontent au coin du feu."},
+  {"id": "memorial", "aile": "histoire", "nom": "Mémorial", "k": "碑", "couleur": "#221a14", "modele": "memorial", "resume": "En mémoire de ceux qui sont tombés."},
+  {"id": "gazette", "aile": "presse", "nom": "La Gazette", "k": "報", "couleur": "#221a14", "modele": "article", "resume": "Les articles de la Gazette, du plus récent au plus ancien."},
+  {"id": "rumeurs", "aile": "presse", "nom": "Rumeurs & témoignages", "k": "噂", "couleur": "#6b4423", "modele": "temoignage", "resume": "Ce qu'on entend au village, avec sa fiabilité."},
+  {"id": "courrier", "aile": "presse", "nom": "Courrier des habitants", "k": "便", "couleur": "#2f5550", "modele": "lettre", "resume": "Les lettres envoyées à la section."},
+  {"id": "section", "aile": "presse", "nom": "La section", "k": "志", "couleur": "#9e2b1d", "modele": "page", "resume": "Qui tient ces archives, et comment leur confier un document."}
+ ],
+ "entrees": [
+  {"id": "f-une001", "casier": "gazette", "n": 1, "acces": "Public", "signe": "la rédaction", "cree": "2026-12-13", "modif": "2026-12-13", "v": {"titre": "La section Presse & Archives ouvre ses registres au village", "rubrique": "Actualité", "numero": "1", "date": "13 décembre 2026", "auteur": "la rédaction", "chapeau": "Journalistes et archivistes, nous recueillons, classons et conservons tout ce qui fait la mémoire du village.", "texte": "Décisions du conseil, récits de missions, histoires de familles : chaque pièce reçoit une cote et rejoint un casier de la salle des archives.\nCe qui est public reste consultable par tous les habitants ; le reste attend l'accord de la section.\nNotre ambition est simple : que ces registres deviennent un jour les archives officielles du village. Pour y arriver, nous avons besoin de vous."}},
+  {"id": "f-appel01", "casier": "gazette", "n": 2, "acces": "Public", "signe": "la rédaction", "cree": "2026-12-13", "modif": "2026-12-13", "v": {"titre": "Habitants : confiez-nous vos documents", "rubrique": "Appel", "numero": "1", "date": "13 décembre 2026", "auteur": "la rédaction", "texte": "Lettres, dessins, rapports, souvenirs : tout ce qui raconte le village a sa place dans les casiers. Apportez-les à un membre de la section."}},
+  {"id": "f-plume01", "casier": "gazette", "n": 3, "acces": "Public", "signe": "la rédaction", "cree": "2026-12-13", "modif": "2026-12-13", "v": {"titre": "Nous cherchons des plumes et des archivistes", "rubrique": "Appel", "numero": "1", "date": "13 décembre 2026", "auteur": "la rédaction", "texte": "Envie d'écrire pour la Gazette ou de classer les registres ? La section accueille tous les volontaires."}},
+  {"id": "f-fond01", "casier": "chronologie", "n": 1, "acces": "Public", "signe": "la rédaction", "cree": "2026-12-13", "modif": "2026-12-13", "v": {"titre": "Fondation du village", "quand": "An 0", "recit": "Les premiers écrits connus, conservés dans l'aile du Conseil.", "lien": "decrets"}},
+  {"id": "f-sect01", "casier": "chronologie", "n": 2, "acces": "Public", "signe": "la rédaction", "cree": "2026-12-13", "modif": "2026-12-13", "v": {"titre": "Naissance de la section Presse & Archives", "quand": "Aujourd'hui", "recit": "Premier numéro de la Gazette et ouverture de la salle des archives.", "lien": "gazette"}},
+  {"id": "f-copie01", "casier": "tableau", "n": 1, "acces": "Public", "signe": "la rédaction", "cree": "2026-12-13", "modif": "2026-12-13", "v": {"titre": "Recopier les vieux registres", "etat": "Ouverte", "rang": "D", "recompense": "Un repas offert par la section", "demandeur": "Section Presse & Archives", "details": "Les registres les plus anciens s'abîment. Nous cherchons des volontaires à la main sûre pour les recopier avant qu'ils ne deviennent illisibles."}},
+  {"id": "f-qui001", "casier": "section", "n": 1, "acces": "Public", "signe": "la rédaction", "cree": "2026-12-13", "modif": "2026-12-13", "v": {"titre": "Informer, conserver, transmettre", "texte": "La section réunit les journalistes de la Gazette et les gardiens des archives. Nous écrivons l'actualité du village et nous gardons la trace de tout ce qui s'y passe.\nUn jour, nous l'espérons, ces registres deviendront les archives officielles du village."}},
+  {"id": "f-depot01", "casier": "section", "n": 2, "acces": "Public", "signe": "la rédaction", "cree": "2026-12-13", "modif": "2026-12-13", "v": {"titre": "Déposer un document", "texte": "Pour déposer un document ou demander l'accès à une pièce, adresse-toi à un membre de la section Presse & Archives.\nLes archivistes le rangent dans le bon casier, avec sa cote et son niveau d'accès : public, restreint ou scellé."}}
+ ],
+ "corbeille": [],
+ "journal": []
+}
+</script>
+<script id="app">
+{
+const $ = (s, r = document) => r.querySelector(s);
+const tpl = $('#gabarit');
+document.body.prepend(tpl.content.cloneNode(true));
+const D = JSON.parse($('#donnees').textContent);
+const normaliser = (X) => {
+  for (const k of ['ailes', 'modeles', 'casiers', 'entrees', 'corbeille', 'journal']) if (!Array.isArray(X[k])) X[k] = [];
+  if (!X.reglages) X.reglages = {};
+  delete X.acces;
+  return X;
+};
+const remplacer = (X) => { normaliser(X); for (const k of Object.keys(D)) delete D[k]; Object.assign(D, X); };
+normaliser(D);
+D.rev = 0;
+
+/* La base de données (Supabase). Ces deux valeurs sont publiques par nature : la sécurité vient des règles de la base. */
+const SUPA = { url: 'https://mnevfjmcvftkmmanjunj.supabase.co', cle: 'sb_publishable_Qqbjq4YhEV_wXuLJeg40xw_3ClnvQKO' };
+const enLigne = !SUPA.url.startsWith('A_');
+const entetes = () => (SUPA.cle.startsWith('sb_publishable_') ? { apikey: SUPA.cle } : { apikey: SUPA.cle, Authorization: `Bearer ${SUPA.cle}` });
+const rpc = async (fn, args) => {
+  const r = await fetch(`${SUPA.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { ...entetes(), 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || `Erreur ${r.status} de la base`);
+  return j || {};
+};
+const lireEtat = async () => {
+  const r = await fetch(`${SUPA.url}/rest/v1/etat?id=eq.1&select=data,rev`, { headers: entetes() });
+  if (!r.ok) throw new Error(`Erreur ${r.status} de la base`);
+  const [ligne] = await r.json();
+  return ligne || { data: {}, rev: 0 };
+};
+
+/* Outils */
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const doux = matchMedia('(prefers-reduced-motion: reduce)');
+const later = (fn, ms) => setTimeout(fn, doux.matches ? 0 : ms);
+const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28) || 'x';
+const unique = (base, pris) => { let s = base, i = 2; while (pris.has(s)) s = `${base}-${i++}`; return s; };
+const nid = (p) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
+const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+const teinte = (c) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : '#6b4423');
+const memo = (st) => ({
+  get: (k) => { try { return st().getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { st().setItem(k, v); } catch (e) { /* stockage absent */ } },
+  del: (k) => { try { st().removeItem(k); } catch (e) { /* stockage absent */ } }
+});
+const local = memo(() => localStorage), session = memo(() => sessionStorage);
+const jour = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dateFr = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : String(s || ''); };
+const heureFr = (t) => new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const paras = (s) => String(s || '').split(/\n+/).map((x) => x.trim()).filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('');
+const lignes = (s) => String(s || '').split('\n').map((x) => x.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean);
+const premiers = (s, n) => Array.from(String(s || '').trim()).slice(0, n).join('');
+
+/* Les sceaux : le contenu d'une pièce scellée est chiffré avec son code */
+const b64 = (buf) => { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+const deB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const codeNet = (c) => norm(c).replace(/\s+/g, ' ').trim();
+const cleDe = async (code, sel) => {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sel, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+};
+const sceller = async (obj, code) => {
+  const sel = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await cleDe(code, sel), new TextEncoder().encode(JSON.stringify(obj)));
+  return { sel: b64(sel), iv: b64(iv), data: b64(data) };
+};
+const desceller = async (s, code) => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(s.iv) }, await cleDe(code, deB64(s.sel)), deB64(s.data))));
+
+const STYLES = {
+  fiche: ['Fiche', "une carte d'identité, avec ses caractéristiques"],
+  article: ['Article', 'mis en page comme dans un journal'],
+  officiel: ['Document officiel', 'encadré, avec un tampon pour son statut'],
+  avis: ['Affiche', 'placardée au mur, comme un avis de recherche'],
+  chrono: ['Frise', 'les fiches se suivent sur une ligne du temps']
+};
+const TYPES = { court: 'Texte court', long: 'Texte long', liste: 'Liste, une ligne par élément', choix: 'Choix dans une liste', casier: 'Lien vers un casier' };
+const COULEURS = [['#2c3a5e', 'Indigo'], ['#9e2b1d', 'Vermillon'], ['#4d5a2c', 'Mousse'], ['#a3772c', 'Ocre'], ['#221a14', 'Encre'], ['#5a2f4a', 'Prune'], ['#2f5550', 'Sarcelle'], ['#6b4423', 'Noyer'], ['#3a2f5e', 'Glycine'], ['#7a1f14', 'Sang'], ['#3d5a3a', 'Pin'], ['#5a3a1e', 'Terre']];
+const ACCES = ['Public', 'Restreint', 'Scellé'];
+const RESERVES = ['salle', 'settings', 'sidebar', 'customize', 'upgrade', 'downloads'];
+const CLE_OP = 'archives-envoi', CLE_SIGNE = 'archives-signe', CLE_MODE = 'archives-edition';
+
+/* Lecture des données */
+const modele = (id) => D.modeles.find((m) => m.id === id);
+const casier = (id) => D.casiers.find((c) => c.id === id);
+const aile = (id) => D.ailes.find((a) => a.id === id);
+const fiche = (id) => D.entrees.find((e) => e.id === id);
+const fichesDe = (cid) => D.entrees.filter((e) => e.casier === cid);
+const coteCasier = (c) => {
+  const ai = D.ailes.findIndex((a) => a.id === c.aile);
+  const ci = D.casiers.filter((x) => x.aile === c.aile).indexOf(c);
+  return `${ai < 0 ? '?' : String.fromCharCode(65 + (ai % 26))}${ci + 1}`;
+};
+const coteFiche = (e) => { const c = casier(e.casier); return `${c ? coteCasier(c) : '?'}-${String(e.n || 0).padStart(3, '0')}`; };
+const ouverts = new Map();
+const vals = (e) => (ouverts.has(e.id) ? { ...(e.v || {}), ...ouverts.get(e.id).v } : e.v || {});
+const val = (e, id) => String(vals(e)[id] ?? '').trim();
+const titreDe = (e, m) => (m && m.champs[0] && val(e, m.champs[0].id)) || 'Sans titre';
+const dateDe = (e, m) => (m && m.date ? val(e, m.date) : '');
+
+/* État */
+const lieu = $('#lieu'), piece = $('#piece'), meuble = $('#meuble'), lecture = $('#lecture');
+const fly = $('#fly'), stage = $('#stage'), texte = $('#texte'), cachet = $('#cachet');
+const atelier = $('#atelier'), forme = $('#forme'), bandeauEl = $('#bandeau');
+let ouvert = false, courant = null, vue = null, occupe = false, attente = false, rapide = false;
+let peut = false, proprio = false, staff = false, edition = false, envoi = false, compte = null, jeton = null, panneau = '';
+const monNom = () => (compte ? (compte.type === 'staff' ? compte.pseudo : `${compte.prenom} ${compte.nom}`) || '' : '');
+const visible = (e) => e.acces !== 'Scellé' || ouverts.has(e.id) || (!e.secret && peut);
+
+/* Rendu des fiches */
+const choixIdx = (f, v) => { const i = (f.options || []).indexOf(v); return i < 0 ? 0 : i % 5; };
+const badges = (e, m) => (visible(e) ? m.champs.filter((f) => f.type === 'choix' && val(e, f.id)).map((f) => `<span class="badge b${choixIdx(f, val(e, f.id))}">${esc(val(e, f.id))}</span>`).join('') : '');
+const accesB = (e) => (e.acces && e.acces !== 'Public' ? `<span class="acces a-${e.acces === 'Scellé' ? 'sec' : 'res'}">${esc(e.acces)}</span>` : '');
+const extrait = (e, m, n) => {
+  if (!visible(e)) return '';
+  const f = m.champs.find((x) => x.type === 'long' && val(e, x.id));
+  if (!f) return '';
+  const t = val(e, f.id).replace(/\s+/g, ' ');
+  return t.length > n ? `${t.slice(0, n).replace(/\s\S*$/, '')}…` : t;
+};
+const meta = (e, m) => [dateDe(e, m) && visible(e) ? `<span>${esc(dateDe(e, m))}</span>` : '', badges(e, m), accesB(e)].join('');
+const ordre = (e, i, n, m) => (peut && n > 1 ? `<span class="ed ordre">${i > 0 ? `<button type="button" data-act="monter" data-ref="${esc(e.id)}" aria-label="Monter « ${esc(titreDe(e, m))} »">↑</button>` : ''}${i < n - 1 ? `<button type="button" data-act="descendre" data-ref="${esc(e.id)}" aria-label="Descendre « ${esc(titreDe(e, m))} »">↓</button>` : ''}</span>` : '');
+
+const enLignes = (fs, m, d = 0, n = fs.length) => `<ul class="liste">${fs.map((e, i) => `<li><button type="button" class="item" data-voir="${esc(e.id)}"><span class="cote">Cote ${esc(coteFiche(e))}</span><span class="it">${esc(titreDe(e, m))}</span><span class="meta">${meta(e, m)}</span>${extrait(e, m, 170) ? `<span class="ex">${esc(extrait(e, m, 170))}</span>` : ''}</button>${ordre(e, d + i, n, m)}</li>`).join('')}</ul>`;
+const enJournal = (fs, m) => {
+  const [u, ...r] = fs;
+  return `<div class="une-l"><button type="button" class="item" data-voir="${esc(u.id)}"><span class="meta">${meta(u, m)}</span><span class="it">${esc(titreDe(u, m))}</span>${extrait(u, m, 320) ? `<span class="ex">${esc(extrait(u, m, 320))}</span>` : ''}</button>${ordre(u, 0, fs.length, m)}</div>${r.length ? enLignes(r, m, 1, fs.length) : ''}`;
+};
+const enAffiches = (fs, m) => `<ul class="affiches">${fs.map((e, i) => `<li><button type="button" class="affiche" data-voir="${esc(e.id)}"><span class="aff-t">${esc(m.nom)}</span><span class="aff-n">${esc(titreDe(e, m))}</span><span class="meta">${badges(e, m)}${accesB(e)}</span>${visible(e) ? m.champs.slice(1).filter((f) => f.type === 'court' && val(e, f.id)).slice(0, 2).map((f) => `<span class="aff-l">${esc(f.nom)} : ${esc(val(e, f.id))}</span>`).join('') : ''}</button>${ordre(e, i, fs.length, m)}</li>`).join('')}</ul>`;
+const enFrise = (fs, m) => `<ol class="frise">${fs.map((e, i) => `<li><span class="pt${i === 0 || i === fs.length - 1 ? ' plein' : ''}" aria-hidden="true"></span><p class="quand">${esc((visible(e) && dateDe(e, m)) || '…')}</p><button type="button" class="quoi-b" data-voir="${esc(e.id)}">${esc(titreDe(e, m))}</button>${extrait(e, m, 140) ? `<p class="det">${esc(extrait(e, m, 140))}</p>` : ''}${ordre(e, i, fs.length, m)}</li>`).join('')}</ol>`;
+
+const liste = (c, m) => {
+  if (!m) return `<p class="note">Le type d'information de ce casier a disparu : un archiviste doit lui en choisir un autre.</p>`;
+  const fs = fichesDe(c.id);
+  if (!fs.length) return `<div class="vide-r"><p>Ce casier attend sa première fiche.</p>${peut ? `<button type="button" class="mini fort ed" data-act="fiche" data-casier="${esc(c.id)}">Ajouter la première fiche</button>` : '<p class="note">Pour y déposer un document, adresse-toi à un membre de la section.</p>'}</div>`;
+  if (m.style === 'chrono') return enFrise(fs, m);
+  if (m.style === 'avis') return enAffiches(fs, m);
+  if (m.style === 'article') return enJournal(fs, m);
+  return enLignes(fs, m);
+};
+
+const valeur = (f, v) => {
+  if (f.type === 'long') return paras(v);
+  if (f.type === 'liste') return `<ul class="puces">${lignes(v).map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  if (f.type === 'choix') return `<span class="badge b${choixIdx(f, v)}">${esc(v)}</span>`;
+  if (f.type === 'casier') { const c = casier(v); return c ? `<button type="button" class="lien" data-aller="${esc(c.id)}">Ouvrir le rouleau ${esc(c.nom)}</button>` : ''; }
+  return esc(v);
+};
+const remplis = (e, m) => m.champs.slice(1).filter((f) => val(e, f.id) && (f.type !== 'casier' || casier(val(e, f.id))));
+const courts = (e, m) => remplis(e, m).filter((f) => ['court', 'choix', 'casier'].includes(f.type));
+const longs = (e, m) => remplis(e, m).filter((f) => f.type === 'long' || f.type === 'liste');
+const carac = (fs, e) => (fs.length ? `<dl class="carac">${fs.map((f) => `<div><dt>${esc(f.nom)}</dt><dd>${valeur(f, val(e, f.id))}</dd></div>`).join('')}</dl>` : '');
+const blocs = (fs, e) => fs.map((f) => `<section class="bloc"><h4>${esc(f.nom)}</h4>${valeur(f, val(e, f.id))}</section>`).join('');
+const RENDUS = {
+  fiche: (e, m, h) => h + carac(courts(e, m), e) + blocs(longs(e, m), e),
+  chrono: (e, m, h) => h + carac(courts(e, m), e) + blocs(longs(e, m), e),
+  article: (e, m, h) => {
+    const ls = longs(e, m);
+    const lead = ls.length > 1 && ls[0].type === 'long' ? ls[0] : null;
+    const tete = courts(e, m).map((f) => (f.type === 'court' ? `<span>${esc(f.nom)} : ${esc(val(e, f.id))}</span>` : valeur(f, val(e, f.id)))).join('');
+    return `${h}${tete ? `<p class="meta-a">${tete}</p>` : ''}${lead ? `<div class="lead">${paras(val(e, lead.id))}</div>` : ''}${ls.filter((f) => f !== lead).map((f) => (f.type === 'long' ? `<div class="colonnes">${paras(val(e, f.id))}</div>` : blocs([f], e))).join('')}`;
+  },
+  officiel: (e, m, h) => {
+    const t = m.champs.find((f) => f.type === 'choix' && val(e, f.id));
+    return `<div class="officiel">${t ? `<span class="tampon">${esc(val(e, t.id))}</span>` : ''}${h}${carac(courts(e, m).filter((f) => f !== t), e)}${blocs(longs(e, m), e)}</div>`;
+  },
+  avis: (e, m, h) => `<div class="avis-p"><p class="aff-t">${esc(m.nom)}</p>${h}<p class="meta">${badges(e, m)}</p>${carac(courts(e, m).filter((f) => f.type !== 'choix'), e)}${blocs(longs(e, m), e)}</div>`
+};
+
+const detail = (e, m, c) => {
+  const nav = `<div class="nav-f"><button type="button" class="lien" data-retour>← Retour : ${esc(c.nom)}</button><span class="barre">${ouverts.has(e.id) ? `<button type="button" class="mini" data-resceller="${esc(e.id)}">Refermer le sceau</button>` : ''}${peut ? `<span class="ed barre">${visible(e) ? `<button type="button" class="mini" data-act="fiche" data-ref="${esc(e.id)}">Modifier</button>` : ''}<button type="button" class="mini danger" data-act="suppr-fiche" data-ref="${esc(e.id)}">Mettre à la corbeille</button></span>` : ''}</span></div>`;
+  if (!m) return `${nav}<p class="note">Le type d'information de ce casier a disparu.</p>`;
+  const h = `<h3 class="f-titre" tabindex="-1" data-focus>${esc(titreDe(e, m))}</h3>`;
+  const sceau = '<span class="disque sceau-p" aria-hidden="true">封</span>';
+  const corps = visible(e)
+    ? (RENDUS[m.style] || RENDUS.fiche)(e, m, h) + (e.acces === 'Scellé' && !e.secret ? `<p class="note">Cette pièce scellée n'a pas encore de code : modifie-la pour lui en donner un. D'ici là, son contenu reste lisible dans le code de la page.</p>` : '')
+    : e.secret
+      ? `${h}<form class="scelle" data-sceau="${esc(e.id)}">${sceau}<div><p>Pièce scellée. Entre le code du sceau pour la lire.</p><div class="ouvrir"><label class="vh" for="code-${esc(e.id)}">Code du sceau</label><input id="code-${esc(e.id)}" name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code du sceau"><button type="submit" class="mini fort">Briser le sceau</button></div><p class="faux" role="alert"></p></div></form>`
+      : `${h}<div class="scelle">${sceau}<p>Pièce scellée : elle ne se consulte qu'avec l'accord de la section.</p></div>`;
+  const pied = `<p class="signature">${accesB(e)}<span>${e.signe ? `Archivé par ${esc(e.signe)} · ` : ''}rangé le ${esc(dateFr(e.cree))}${e.modif && e.modif !== e.cree ? ` · modifié le ${esc(dateFr(e.modif))}` : ''}</span></p>`;
+  return `${nav}<article class="fiche"><p class="cote">${esc(m.nom)} · cote ${esc(coteFiche(e))}</p>${corps}${pied}</article>`;
+};
+
+const rouleau = (c) => {
+  const m = modele(c.modele), n = fichesDe(c.id).length;
+  return `<header class="ink en-tete" style="transition-delay:1.1s">
+<div class="enso-wrap"><svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><path class="enso" d="M46 9 C72 6 93 26 92 51 C91 76 71 93 48 92 C25 91 8 73 9 49 C10 31 21 17 37 11" fill="none" stroke="#1c1815" stroke-width="5" stroke-linecap="round"></path></svg><span class="pastille" aria-hidden="true">${esc(c.k)}</span></div>
+<div class="titres"><p class="cote">Cote ${esc(coteCasier(c))} · ${esc(aile(c.aile)?.nom || '')}</p><h2 id="titre-rouleau" tabindex="-1">${esc(c.nom)}</h2>${c.resume ? `<p class="resume">${esc(c.resume)}</p>` : ''}</div>
+${peut ? `<div class="ed barre"><button type="button" class="mini fort" data-act="fiche" data-casier="${esc(c.id)}">Ajouter une fiche</button><button type="button" class="mini" data-act="casier" data-ref="${esc(c.id)}">Modifier le casier</button></div>` : ''}
+</header>
+<div class="ink corps" id="corps" style="transition-delay:1.35s"></div>
+<footer class="ink fin" style="transition-delay:1.9s"><span>${pl(n, 'fiche')} · ${esc(m ? m.nom : 'type inconnu')}</span><button type="button" class="ghost" data-fermer>Rouler et ranger</button></footer>`;
+};
+
+/* La salle */
+const cub = (c, i) => {
+  const n = fichesDe(c.id).length;
+  return `<button type="button" class="cub" data-id="${esc(c.id)}" aria-label="Ouvrir le rouleau ${esc(c.nom)}, ${pl(n, 'fiche')}" style="--c:${teinte(c.couleur)};transition-delay:${(1.55 + Math.min(i, 12) * 0.08).toFixed(2)}s">
+<span class="pile" aria-hidden="true"><span class="end g"></span><span class="end d"></span><span class="end top"><span class="wax">${esc(c.k)}</span></span></span>
+<span class="tag"><span class="tk" aria-hidden="true">${esc(c.k)}</span><span class="tt">${esc(c.nom)}</span><span class="tc">Cote ${esc(coteCasier(c))} · ${pl(n, 'fiche')}</span></span>
+</button>`;
+};
+const rendreSalle = () => {
+  const R = D.reglages;
+  $('#plaque-n').textContent = R.nom || 'Archives du Village';
+  for (const el of document.querySelectorAll('[data-section]')) el.textContent = R.section || 'Section Presse & Archives';
+  $('#accueil').textContent = R.accueil || '';
+  $('#maj').textContent = dateFr(D.maj);
+  $('#nb-corb').textContent = D.corbeille.length;
+  $('#compte').textContent = `${pl(D.entrees.length, 'fiche')} · ${pl(D.casiers.length, 'casier')} · ${pl(D.modeles.length, 'type')} d'information`;
+  $('#nav').innerHTML = D.ailes.map((a) => `<button type="button" class="puce" data-aile="${esc(a.id)}"><span aria-hidden="true">${esc(a.k)}</span> ${esc(a.nom)}</button>`).join('');
+  let i = 0;
+  meuble.innerHTML = D.ailes.length ? D.ailes.map((a) => {
+    const cs = D.casiers.filter((c) => c.aile === a.id);
+    return `<section class="aile" id="aile-${esc(a.id)}" aria-label="${esc(a.nom)}">
+<h2 class="etiquette"><span aria-hidden="true">${esc(a.k)}</span>${esc(a.nom)}${peut ? `<button type="button" class="crayon ed" data-act="aile" data-ref="${esc(a.id)}">Modifier l'aile</button>` : ''}</h2>
+<div class="casiers">${cs.map((c) => cub(c, i++)).join('')}${peut ? `<button type="button" class="cub neuf ed" data-act="casier" data-aile="${esc(a.id)}"><span class="plus" aria-hidden="true">＋</span><span class="tt">Nouveau casier</span></button>` : ''}${cs.length ? '' : `<p class="vide">Cette aile attend ses premiers casiers.</p>`}</div>
+</section>`;
+  }).join('') : `<p class="vide">La salle est vide pour l'instant.</p>`;
+  if (courant) marquer(courant, true);
+};
+
+const chercher = () => {
+  const q = $('#q').value, box = $('#resultats');
+  const mots = norm(q).split(/\s+/).filter(Boolean);
+  if (!mots.length) { box.innerHTML = ''; return; }
+  const cs = D.casiers.filter((c) => mots.every((w) => norm(`${c.nom} ${c.resume || ''}`).includes(w)));
+  const fs = [];
+  for (const e of D.entrees) {
+    const c = casier(e.casier), m = c && modele(c.modele);
+    if (!m) continue;
+    const t = norm([titreDe(e, m), c.nom, m.nom, ...(visible(e) ? Object.values(vals(e)) : [])].join(' '));
+    if (mots.every((w) => t.includes(w))) fs.push([e, c, m]);
+  }
+  const n = cs.length + fs.length;
+  box.innerHTML = n ? `<p class="r-n">${pl(n, 'résultat')}</p><ul class="r-liste">${cs.map((c) => `<li><button type="button" class="r-item" data-id="${esc(c.id)}"><span class="it">${esc(c.nom)}</span><span class="meta">Casier · ${esc(aile(c.aile)?.nom || '')}</span></button></li>`).join('')}${fs.slice(0, 40).map(([e, c, m]) => `<li><button type="button" class="r-item" data-voir="${esc(e.id)}"><span class="it">${esc(titreDe(e, m))}</span><span class="meta">${esc(c.nom)} · ${esc(m.nom)}</span>${extrait(e, m, 130) ? `<span class="ex">${esc(extrait(e, m, 130))}</span>` : ''}</button></li>`).join('')}</ul>` : `<p class="r-n">Rien trouvé pour « ${esc(q.trim())} ».</p>`;
+};
+
+/* Ouvrir et refermer */
+const marquer = (id, pris) => {
+  const b = meuble.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  if (b) b.classList.toggle('pris', pris);
+  return b;
+};
+const scene = (c) => { stage.className = `stage ${c}`; };
+
+const cadrer = () => {
+  const c = $('#corps');
+  texte.scrollTop = vue && c && c.offsetTop > texte.clientHeight * 0.3 ? c.offsetTop - 16 : 0;
+};
+const montrer = (fid, focus, depuis) => {
+  const c = casier(courant);
+  if (!c) return;
+  const m = modele(c.modele), e = fid ? fiche(fid) : null;
+  vue = e ? e.id : null;
+  const corps = $('#corps');
+  corps.innerHTML = e ? detail(e, m, c) : liste(c, m);
+  if (!focus) return;
+  const retour = depuis && corps.querySelector(`[data-voir="${CSS.escape(depuis)}"]`);
+  if (retour) { retour.focus({ preventScroll: true }); retour.scrollIntoView({ block: 'center' }); return; }
+  cadrer();
+  (corps.querySelector('[data-focus]') || $('#titre-rouleau'))?.focus({ preventScroll: true });
+};
+
+const entrer = (anime) => {
+  if (ouvert) return;
+  ouvert = true;
+  lieu.classList.add(anime ? 'anime' : 'instant', 'open');
+  document.body.classList.remove('ferme');
+  piece.inert = false;
+  if (anime) later(() => { const b = meuble.querySelector('.cub'); if (b && !courant) b.focus({ preventScroll: true }); }, 2200);
+  else requestAnimationFrame(() => requestAnimationFrame(() => lieu.classList.remove('instant')));
+};
+
+const refermer = () => {
+  if (!ouvert || courant || occupe) return;
+  ouvert = false;
+  lieu.classList.remove('open', 'anime', 'instant');
+  document.body.classList.add('ferme');
+  piece.inert = true;
+  scrollTo(0, 0);
+  if (location.hash) location.hash = '';
+  $('#entrer').focus({ preventScroll: true });
+};
+
+const ouvrir = (id, fid, fin, vite) => {
+  const c = casier(id);
+  if (!c) { if (fin) fin(); return; }
+  occupe = true;
+  courant = id;
+  texte.innerHTML = rouleau(c);
+  montrer(fid, false);
+  $('#k1').textContent = c.k;
+  $('#k2').textContent = c.k;
+  marquer(id, true);
+  lecture.classList.remove('lv');
+  lecture.classList.toggle('vite', !!vite);
+  lecture.hidden = false;
+  cadrer();
+  piece.inert = true;
+  if (vite) {
+    cachet.classList.remove('pulse');
+    scene('br un on');
+    occupe = false;
+    (texte.querySelector('[data-focus]') || fly).focus({ preventScroll: true });
+    if (fin) fin();
+    return;
+  }
+  fly.focus({ preventScroll: true });
+  scene('');
+  cachet.classList.add('pulse');
+  later(() => { cachet.classList.remove('pulse'); scene('br'); }, 1000);
+  later(() => scene('br un on'), 1750);
+  later(() => { occupe = false; if (fin) fin(); }, 2700);
+};
+
+const fermer = (fin) => {
+  if (!courant) { if (fin) fin(); return; }
+  occupe = true;
+  const id = courant;
+  lecture.classList.remove('vite');
+  scene('br');
+  later(() => lecture.classList.add('lv'), 1900);
+  later(() => {
+    lecture.hidden = true;
+    lecture.classList.remove('lv');
+    courant = null;
+    vue = null;
+    occupe = false;
+    piece.inert = false;
+    const b = marquer(id, false);
+    if (fin) fin(); else if (b) b.focus({ preventScroll: true });
+  }, 2450);
+};
+
+const suite = () => { if (attente) { attente = false; route(true); } };
+const cible = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+
+const route = (anime) => {
+  if (occupe) { attente = true; return; }
+  const h = cible();
+  const e = h ? fiche(h) : null;
+  const cid = e ? e.casier : casier(h) ? h : null;
+  if (cid && casier(cid)) {
+    if (!ouvert) entrer(anime);
+    const fid = e ? e.id : null;
+    if (courant === cid) { if (vue !== fid) montrer(fid, true, vue); return; }
+    const vite = rapide;
+    rapide = false;
+    const go = () => ouvrir(cid, fid, suite, vite);
+    if (courant) fermer(go); else go();
+  } else if (h === 'salle') {
+    if (!ouvert) entrer(anime);
+    if (courant) fermer(suite);
+  } else if (courant) {
+    fermer(suite);
+  }
+};
+
+/* Enregistrer : les archives vont dans la base de données */
+const appliquer = (N, op) => {
+  const C = (id) => N.casiers.find((c) => c.id === id);
+  const M = (id) => N.modeles.find((m) => m.id === id);
+  const tF = (e) => { const m = M(C(e.casier)?.modele); return (m && String(e.v?.[m.champs[0]?.id] || '')) || 'Sans titre'; };
+  const ix = (arr, id) => arr.findIndex((x) => x.id === id);
+  let quoi = '', titre = '';
+  switch (op.k) {
+    case 'fiche': {
+      const e = JSON.parse(JSON.stringify(op.e));
+      const c = C(e.casier);
+      if (!c) throw "Le casier de cette fiche n'existe plus.";
+      const i = ix(N.entrees, e.id);
+      if (i >= 0) { e.n = N.entrees[i].n; N.entrees[i] = e; quoi = 'Fiche modifiée'; }
+      else {
+        if (op.maj) throw 'Cette fiche a été mise à la corbeille entre-temps.';
+        const nums = N.entrees.filter((x) => x.casier === c.id).map((x) => x.n || 0).concat(N.corbeille.filter((t) => t.type === 'fiche' && t.item.casier === c.id).map((t) => t.item.n || 0));
+        e.n = 1 + Math.max(0, ...nums);
+        const j = N.entrees.findIndex((x) => x.casier === c.id);
+        if (M(c.modele)?.style === 'chrono' || j < 0) N.entrees.push(e); else N.entrees.splice(j, 0, e);
+        quoi = 'Fiche ajoutée';
+      }
+      titre = `${tF(e)} · ${c.nom}`;
+      break;
+    }
+    case 'suppr-fiche': {
+      const i = ix(N.entrees, op.id);
+      if (i < 0) throw "Cette fiche n'existe plus.";
+      const e = N.entrees[i];
+      titre = tF(e);
+      N.entrees.splice(i, 1);
+      N.corbeille.unshift({ id: nid('t'), type: 'fiche', t: Date.now(), titre, item: e });
+      quoi = 'Fiche mise à la corbeille';
+      break;
+    }
+    case 'bouger': {
+      const i = ix(N.entrees, op.id);
+      if (i < 0) throw "Cette fiche n'existe plus.";
+      const cid = N.entrees[i].casier;
+      let j = i + op.sens;
+      while (j >= 0 && j < N.entrees.length && N.entrees[j].casier !== cid) j += op.sens;
+      if (j < 0 || j >= N.entrees.length) throw 'Cette fiche est déjà au bout de la liste.';
+      [N.entrees[i], N.entrees[j]] = [N.entrees[j], N.entrees[i]];
+      quoi = 'Fiche déplacée';
+      titre = tF(N.entrees[j]);
+      break;
+    }
+    case 'casier': {
+      const c = op.c;
+      if (!N.ailes.some((a) => a.id === c.aile)) throw "Cette aile n'existe plus.";
+      if (!M(c.modele)) throw "Ce type d'information n'existe plus.";
+      const i = ix(N.casiers, c.id);
+      if (i < 0 && op.maj) throw 'Ce casier a été mis à la corbeille entre-temps.';
+      if (i >= 0 && !op.maj) throw 'Un casier porte déjà ce nom.';
+      if (i >= 0 && op.pos === 'garder' && N.casiers[i].aile === c.aile) N.casiers[i] = c;
+      else {
+        if (i >= 0) N.casiers.splice(i, 1);
+        const fr = N.casiers.filter((x) => x.aile === c.aile);
+        const at = op.pos === 'debut' && fr.length ? N.casiers.indexOf(fr[0]) : fr.length ? N.casiers.indexOf(fr[fr.length - 1]) + 1 : N.casiers.length;
+        N.casiers.splice(at, 0, c);
+      }
+      quoi = op.maj ? 'Casier modifié' : 'Casier créé';
+      titre = c.nom;
+      break;
+    }
+    case 'suppr-casier': {
+      const i = ix(N.casiers, op.id);
+      if (i < 0) throw "Ce casier n'existe plus.";
+      const c = N.casiers[i];
+      const fiches = N.entrees.filter((e) => e.casier === c.id);
+      N.casiers.splice(i, 1);
+      N.entrees = N.entrees.filter((e) => e.casier !== c.id);
+      N.corbeille.unshift({ id: nid('t'), type: 'casier', t: Date.now(), titre: c.nom, item: c, fiches });
+      quoi = 'Casier mis à la corbeille';
+      titre = c.nom;
+      break;
+    }
+    case 'aile': {
+      const i = ix(N.ailes, op.a.id);
+      if (i < 0 && op.maj) throw "Cette aile n'existe plus.";
+      if (i >= 0) N.ailes[i] = op.a; else N.ailes.push(op.a);
+      quoi = op.maj ? 'Aile modifiée' : 'Aile créée';
+      titre = op.a.nom;
+      break;
+    }
+    case 'suppr-aile': {
+      const i = ix(N.ailes, op.id);
+      if (i < 0) throw "Cette aile n'existe plus.";
+      if (N.casiers.some((c) => c.aile === op.id)) throw 'Cette aile contient encore des casiers.';
+      titre = N.ailes[i].nom;
+      N.ailes.splice(i, 1);
+      quoi = 'Aile supprimée';
+      break;
+    }
+    case 'modele': {
+      const i = ix(N.modeles, op.m.id);
+      if (i < 0 && op.maj) throw "Ce type d'information n'existe plus.";
+      if (i >= 0) N.modeles[i] = op.m; else N.modeles.push(op.m);
+      quoi = op.maj ? 'Type modifié' : 'Type créé';
+      titre = op.m.nom;
+      break;
+    }
+    case 'suppr-modele': {
+      const i = ix(N.modeles, op.id);
+      if (i < 0) throw "Ce type d'information n'existe plus.";
+      if (N.casiers.some((c) => c.modele === op.id)) throw 'Des casiers utilisent encore ce type.';
+      titre = N.modeles[i].nom;
+      N.modeles.splice(i, 1);
+      quoi = 'Type supprimé';
+      break;
+    }
+    case 'reglages': {
+      N.reglages = op.r;
+      quoi = 'Réglages modifiés';
+      titre = op.r.nom;
+      break;
+    }
+    case 'restaurer': {
+      const i = ix(N.corbeille, op.id);
+      if (i < 0) throw "Cet élément n'est plus dans la corbeille.";
+      const t = N.corbeille[i];
+      if (t.type === 'fiche') {
+        if (!C(t.item.casier)) throw "Son casier n'existe plus : restaure d'abord le casier.";
+        if (ix(N.entrees, t.item.id) >= 0) throw 'Cette fiche est déjà revenue.';
+        N.entrees.push(t.item);
+      } else {
+        if (C(t.item.id)) throw 'Un casier porte déjà ce nom.';
+        const c = { ...t.item };
+        if (!M(c.modele)) throw "Son type d'information a été supprimé.";
+        if (!N.ailes.some((a) => a.id === c.aile)) { if (!N.ailes.length) throw "Crée d'abord une aile."; c.aile = N.ailes[0].id; }
+        N.casiers.push(c);
+        N.entrees.push(...t.fiches);
+      }
+      N.corbeille.splice(i, 1);
+      quoi = 'Restauré de la corbeille';
+      titre = t.titre;
+      break;
+    }
+    case 'purger': {
+      titre = pl(N.corbeille.length, 'élément');
+      N.corbeille = [];
+      quoi = 'Corbeille vidée';
+      break;
+    }
+    default: throw 'Action inconnue.';
+  }
+  N.rev = (N.rev || 0) + 1;
+  N.maj = jour();
+  N.journal.unshift({ op: op.oid, t: Date.now(), quoi, titre, par: op.signe || '' });
+  N.journal = N.journal.slice(0, 80);
+  return N;
+};
+
+let bandeauT = 0;
+const bandeau = (msg, boutons = [], duree = 0) => {
+  clearTimeout(bandeauT);
+  bandeauEl.innerHTML = `<p>${esc(msg)}</p>${boutons.map((b, i) => `<button type="button" class="mini" data-b="${i}">${esc(b[0])}</button>`).join('')}`;
+  bandeauEl.hidden = false;
+  bandeauEl.onclick = (ev) => { const b = ev.target.closest('[data-b]'); if (!b) return; bandeauEl.hidden = true; boutons[+b.dataset.b][1](); };
+  if (duree) bandeauT = setTimeout(() => { bandeauEl.hidden = true; }, duree);
+};
+const signaler = (msg) => { if (atelier.open) $('#at-err').textContent = msg; else bandeau(msg, [], 7000); };
+const occupation = (on) => {
+  for (const b of atelier.querySelectorAll('.actions button')) b.disabled = on;
+  const ok = $('#at-ok');
+  ok.textContent = on ? 'Enregistrement…' : ok.dataset.label || 'Enregistrer';
+  if (!atelier.open) { if (on) bandeau('Enregistrement…'); else bandeauEl.hidden = true; }
+};
+const retourApres = (op) => {
+  if (op.k === 'fiche') return op.e.id;
+  if (op.k === 'suppr-fiche' || op.k === 'bouger') return courant || 'salle';
+  if (op.k === 'casier') return op.c.id;
+  return courant && op.k !== 'suppr-casier' ? courant : 'salle';
+};
+
+const recharger = async () => {
+  const l = await lireEtat();
+  if (l.data && Object.keys(l.data).length) remplacer(l.data);
+  D.rev = l.rev || 0;
+};
+const rafraichir = () => {
+  rendreSalle();
+  chercher();
+  if (courant && casier(courant)) { texte.innerHTML = rouleau(casier(courant)); montrer(vue && fiche(vue) ? vue : null, false); }
+};
+const apres = (op) => {
+  if (atelier.open) atelier.close();
+  rafraichir();
+  const h = retourApres(op);
+  if (h && h !== cible()) location.hash = h;
+  else if (courant && !casier(courant)) location.hash = 'salle';
+  bandeau('Enregistré.', [], 3000);
+};
+const enregistrer = async (op) => {
+  if (envoi) return;
+  if (!jeton || !peut) { signaler('Connecte-toi avec un compte accepté pour modifier les archives.'); return; }
+  op.oid = nid('op');
+  op.signe = op.signe || monNom();
+  let N;
+  try { N = appliquer(JSON.parse(JSON.stringify(D)), op); } catch (m) { signaler(String(m)); return; }
+  envoi = true;
+  occupation(true);
+  try {
+    let r = await rpc('enregistrer_etat', { p_jeton: jeton, p_rev: D.rev || 0, p_data: N });
+    if (r.conflit) {
+      await recharger();
+      N = appliquer(JSON.parse(JSON.stringify(D)), op);
+      r = await rpc('enregistrer_etat', { p_jeton: jeton, p_rev: D.rev || 0, p_data: N });
+    }
+    if (r.erreur) throw new Error(r.erreur);
+    if (r.conflit) throw new Error("Quelqu'un enregistre en même temps : réessaie dans un instant.");
+    envoi = false;
+    occupation(false);
+    remplacer(N);
+    D.rev = r.rev;
+    apres(op);
+  } catch (err) {
+    envoi = false;
+    occupation(false);
+    const m = String(err?.message || err || "L'enregistrement n'a pas marché.");
+    signaler(m);
+    if (/Session expirée/.test(m)) deconnecter(false);
+  }
+};
+
+/* L'atelier : les formulaires */
+let okFn = null, supprFn = null;
+const ouvrirAtelier = (titre, html, o = {}) => {
+  panneau = o.panneau || '';
+  $('#at-titre').textContent = titre;
+  $('#at-corps').innerHTML = html;
+  $('#at-err').textContent = '';
+  okFn = o.ok || null;
+  supprFn = o.suppr || null;
+  const ok = $('#at-ok'), su = $('#at-suppr');
+  ok.hidden = !okFn;
+  ok.dataset.label = o.okLabel || 'Enregistrer';
+  ok.textContent = ok.dataset.label;
+  su.hidden = !supprFn;
+  delete su.dataset.arme;
+  su.dataset.label = o.supprLabel || 'Supprimer';
+  su.dataset.confirm = o.supprConfirm || 'Confirmer la suppression';
+  su.textContent = su.dataset.label;
+  $('#at-annuler').textContent = okFn ? 'Annuler' : 'Fermer';
+  for (const b of atelier.querySelectorAll('.actions button')) b.disabled = false;
+  if (!atelier.open) atelier.showModal();
+  atelier.scrollTop = 0;
+  const corps = $('#at-corps');
+  (corps.querySelector('input:not([type=radio]),select,textarea') || corps.querySelector('button') || $('#at-annuler')).focus();
+};
+const lu = (fd, k) => String(fd.get(k) ?? '').trim();
+
+const champHTML = (f, v, premier) => {
+  const id = `c-${f.id}`, n = esc(`v.${f.id}`);
+  const lab = `<label for="${esc(id)}">${esc(f.nom)}${premier ? ' (titre de la fiche)' : ''}</label>`;
+  if (f.type === 'long') return `<div class="ch">${lab}<textarea id="${esc(id)}" name="${n}" rows="6">${esc(v)}</textarea></div>`;
+  if (f.type === 'liste') return `<div class="ch">${lab}<textarea id="${esc(id)}" name="${n}" rows="4" aria-describedby="${esc(id)}-a">${esc(v)}</textarea><p class="aide" id="${esc(id)}-a">Un élément par ligne.</p></div>`;
+  if (f.type === 'choix') {
+    const opts = [...(f.options || [])];
+    if (v && !opts.includes(v)) opts.push(v);
+    return `<div class="ch">${lab}<select id="${esc(id)}" name="${n}"><option value="">—</option>${opts.map((o) => `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`;
+  }
+  if (f.type === 'casier') return `<div class="ch">${lab}<select id="${esc(id)}" name="${n}"><option value="">Aucun</option>${D.casiers.map((c) => `<option value="${esc(c.id)}"${c.id === v ? ' selected' : ''}>${esc(c.nom)}</option>`).join('')}</select></div>`;
+  return `<div class="ch">${lab}<input id="${esc(id)}" name="${n}" value="${esc(v)}" autocomplete="off"></div>`;
+};
+
+const formFiche = (e, cid) => {
+  const c = casier(e ? e.casier : cid), m = c && modele(c.modele);
+  if (!m || !m.champs.length) { signaler("Ce casier n'a pas de type d'information utilisable."); return; }
+  if (e && e.secret && !ouverts.has(e.id)) { signaler("Brise d'abord le sceau pour modifier cette pièce."); return; }
+  const scellee = (e?.acces || 'Public') === 'Scellé';
+  const html = `<p class="aide">Casier ${esc(c.nom)} · type ${esc(m.nom)}</p>
+${m.champs.map((f, i) => champHTML(f, e ? val(e, f.id) : '', i === 0)).join('')}
+<div class="ch"><label for="c-acces">Accès</label><select id="c-acces" name="acces">${ACCES.map((a) => `<option${a === (e?.acces || 'Public') ? ' selected' : ''}>${a}</option>`).join('')}</select><p class="aide">Une pièce scellée ne montre que son titre : il faut son code pour lire le reste.</p></div>
+<div class="ch" id="ch-code"${scellee ? '' : ' hidden'}><label for="c-code">Code du sceau</label><input id="c-code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${e && e.secret ? 'Laisse vide pour garder le code actuel' : 'Au moins 6 caractères'}" aria-describedby="c-code-a"><p class="aide" id="c-code-a">Tout sauf le titre est chiffré avec ce code. Note-le bien : sans lui, personne ne pourra relire la pièce, ni les archivistes, ni Claude. Les majuscules et les accents ne comptent pas.</p></div>
+<div class="ch"><label for="c-signe">Archivé par</label><input id="c-signe" name="signe" value="${esc(e?.signe || monNom() || local.get(CLE_SIGNE) || '')}" placeholder="Ton nom dans le jeu" autocomplete="off"></div>`;
+  ouvrirAtelier(e ? 'Modifier la fiche' : `Nouvelle fiche · ${c.nom}`, html, {
+    ok: async (fd) => {
+      const avant = e ? vals(e) : {};
+      const v = {};
+      for (const f of m.champs) { const x = lu(fd, `v.${f.id}`); if (x) v[f.id] = x; }
+      for (const k of Object.keys(avant)) if (!m.champs.some((f) => f.id === k)) v[k] = avant[k];
+      const t = m.champs[0].id;
+      if (!v[t]) throw `Remplis au moins le champ « ${m.champs[0].nom} ».`;
+      const signe = lu(fd, 'signe');
+      if (signe && !local.get(CLE_SIGNE)) local.set(CLE_SIGNE, signe);
+      const acces = ACCES.includes(fd.get('acces')) ? fd.get('acces') : 'Public';
+      const base = e || { id: nid('f'), casier: c.id, cree: jour() };
+      const neuve = { ...base, v, acces, signe: (e && e.signe) || signe, modif: jour() };
+      delete neuve.secret;
+      if (acces === 'Scellé') {
+        const code = codeNet(lu(fd, 'code')) || (e && ouverts.get(e.id)?.code) || '';
+        if (!code) throw 'Choisis un code pour sceller cette pièce.';
+        if (code.length < 6) throw 'Le code du sceau doit faire au moins 6 caractères.';
+        if (!globalThis.crypto?.subtle) throw 'Ce navigateur ne sait pas sceller les pièces.';
+        const cache = { ...v };
+        delete cache[t];
+        neuve.v = { [t]: v[t] };
+        neuve.secret = await sceller(cache, code);
+      }
+      return { k: 'fiche', maj: !!e, signe: local.get(CLE_SIGNE) || signe, e: neuve };
+    },
+    suppr: e ? () => ({ k: 'suppr-fiche', id: e.id }) : null,
+    supprLabel: 'Mettre à la corbeille',
+    supprConfirm: 'Confirmer : mettre à la corbeille'
+  });
+};
+
+const idCasier = (nom) => {
+  let b = slug(nom);
+  if (RESERVES.includes(b) || b.startsWith('comment') || b.startsWith('f-')) b = `c-${b}`;
+  return unique(b, new Set([...D.casiers.map((c) => c.id), ...D.corbeille.filter((t) => t.type === 'casier').map((t) => t.item.id)]));
+};
+const formCasier = (c, aileId) => {
+  if (!D.ailes.length) { signaler("Crée d'abord une aile."); return; }
+  if (!D.modeles.length) { signaler("Crée d'abord un type d'information."); return; }
+  const a0 = c ? c.aile : aileId || D.ailes[0].id;
+  const coul = c ? c.couleur : COULEURS[D.casiers.length % COULEURS.length][0];
+  const n = c ? fichesDe(c.id).length : 0;
+  const html = `<div class="ch"><label for="k-nom">Nom du casier</label><input id="k-nom" name="nom" value="${esc(c?.nom || '')}" autocomplete="off"></div>
+<div class="ch"><label for="k-aile">Aile</label><select id="k-aile" name="aile">${D.ailes.map((a) => `<option value="${esc(a.id)}"${a.id === a0 ? ' selected' : ''}>${esc(a.nom)}</option>`).join('')}</select></div>
+<div class="ch"><label for="k-pos">Place dans l'aile</label><select id="k-pos" name="pos">${c ? '<option value="garder" selected>Garder sa place</option>' : ''}<option value="debut">En premier</option><option value="fin"${c ? '' : ' selected'}>En dernier</option></select></div>
+<div class="ch"><label for="k-k">Caractère du sceau</label><input id="k-k" name="k" maxlength="4" value="${esc(c?.k || '')}" aria-describedby="k-k-a" autocomplete="off"><p class="aide" id="k-k-a">Un ou deux caractères, par exemple 書 ou 戦, ou une initiale.</p></div>
+<fieldset class="ch"><legend>Couleur du rouleau</legend><div class="couleurs">${COULEURS.map(([v, nom]) => `<label style="--c:${v}"><input type="radio" name="couleur" value="${v}"${v === coul ? ' checked' : ''}><span class="vh">${nom}</span></label>`).join('')}</div></fieldset>
+<div class="ch"><label for="k-mod">Type d'information</label><select id="k-mod" name="modele">${D.modeles.map((m) => `<option value="${esc(m.id)}"${m.id === c?.modele ? ' selected' : ''}>${esc(m.nom)}</option>`).join('')}</select><p class="aide">Chaque fiche du casier suit ce modèle. Il en manque un ? Crée-le dans « Types d'information ».${n ? ` Ce casier contient déjà ${pl(n, 'fiche')} : si tu changes son type, les champs qui ne correspondent plus sont masqués, pas effacés.` : ''}</p></div>
+<div class="ch"><label for="k-res">Description</label><textarea id="k-res" name="resume" rows="3">${esc(c?.resume || '')}</textarea></div>`;
+  ouvrirAtelier(c ? `Modifier le casier · ${c.nom}` : 'Nouveau casier', html, {
+    ok: (fd) => {
+      const nom = lu(fd, 'nom');
+      if (!nom) throw 'Donne un nom à ce casier.';
+      return { k: 'casier', maj: !!c, pos: fd.get('pos'), c: { id: c ? c.id : idCasier(nom), aile: fd.get('aile'), nom, k: premiers(lu(fd, 'k') || nom, 2), couleur: fd.get('couleur') || (c && c.couleur) || COULEURS[0][0], modele: fd.get('modele'), resume: lu(fd, 'resume') } };
+    },
+    suppr: c ? () => ({ k: 'suppr-casier', id: c.id }) : null,
+    supprLabel: 'Mettre le casier à la corbeille',
+    supprConfirm: n ? `Confirmer : ranger le casier et ses ${pl(n, 'fiche')}` : 'Confirmer : mettre à la corbeille'
+  });
+};
+
+const formAile = (a) => {
+  const pleine = a && D.casiers.some((c) => c.aile === a.id);
+  const html = `<div class="ch"><label for="a-nom">Nom de l'aile</label><input id="a-nom" name="nom" value="${esc(a?.nom || '')}" autocomplete="off"></div>
+<div class="ch"><label for="a-k">Caractère</label><input id="a-k" name="k" maxlength="4" value="${esc(a?.k || '')}" autocomplete="off"></div>
+${pleine ? `<p class="aide">Pour supprimer cette aile, déplace ou range d'abord ses casiers.</p>` : ''}`;
+  ouvrirAtelier(a ? `Modifier l'aile · ${a.nom}` : 'Nouvelle aile', html, {
+    ok: (fd) => {
+      const nom = lu(fd, 'nom');
+      if (!nom) throw 'Donne un nom à cette aile.';
+      return { k: 'aile', maj: !!a, a: { id: a ? a.id : unique(slug(nom), new Set(D.ailes.map((x) => x.id))), nom, k: premiers(lu(fd, 'k') || nom, 2) } };
+    },
+    suppr: a && !pleine ? () => ({ k: 'suppr-aile', id: a.id }) : null,
+    supprLabel: "Supprimer l'aile"
+  });
+};
+
+const formTypes = () => {
+  const html = `<p class="aide">Un type d'information est un modèle de fiche : ses champs et sa présentation. Chaque casier en suit un, et plusieurs casiers peuvent partager le même.</p>
+<ul class="tableau">${D.modeles.map((m) => { const n = D.casiers.filter((c) => c.modele === m.id).length; return `<li><span><b>${esc(m.nom)}</b><br><span class="aide">${esc(STYLES[m.style]?.[0] || 'Fiche')} · ${pl(m.champs.length, 'champ')} · ${n ? `${pl(n, 'casier')}` : 'aucun casier'}</span></span><button type="button" class="mini" data-act="modele" data-ref="${esc(m.id)}">Modifier</button></li>`; }).join('')}</ul>
+<button type="button" class="plein" data-act="modele">Créer un nouveau type</button>`;
+  ouvrirAtelier("Types d'information", html);
+};
+
+const rangChamp = (f, estDate) => `<li class="r-champ" data-fid="${esc(f.id || '')}">
+<input name="f-nom" aria-label="Nom du champ" placeholder="Nom du champ" value="${esc(f.nom || '')}" autocomplete="off">
+<select name="f-type" aria-label="Type du champ">${Object.entries(TYPES).map(([k, l]) => `<option value="${k}"${k === (f.type || 'court') ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
+<span class="r-btn"><button type="button" data-r="haut" aria-label="Monter ce champ">↑</button><button type="button" data-r="bas" aria-label="Descendre ce champ">↓</button><button type="button" data-r="moins" aria-label="Retirer ce champ">✕</button></span>
+<input class="opt" name="f-opt" aria-label="Choix possibles, séparés par des virgules" placeholder="Choix possibles, séparés par des virgules" value="${esc((f.options || []).join(', '))}" autocomplete="off"${f.type === 'choix' ? '' : ' hidden'}>
+<label class="r-date"><input type="radio" name="f-date"${estDate ? ' checked' : ''}> Ce champ sert de date</label>
+</li>`;
+const formModele = (m) => {
+  const n = m ? D.casiers.filter((c) => c.modele === m.id).length : 0;
+  const champs = m ? m.champs : [{ nom: 'Titre', type: 'court' }, { nom: 'Texte', type: 'long' }];
+  const html = `<button type="button" class="lien-i" data-act="types">← Tous les types</button>
+<div class="ch"><label for="m-nom">Nom du type</label><input id="m-nom" name="nom" value="${esc(m?.nom || '')}" placeholder="Par exemple : Recette, Prophétie, Carte de bataille" autocomplete="off"></div>
+<fieldset class="ch"><legend>Présentation des fiches</legend><div class="styles">${Object.entries(STYLES).map(([k, [nom, d]]) => `<label><input type="radio" name="style" value="${k}"${k === (m?.style || 'fiche') ? ' checked' : ''}><span><b>${nom}</b>${d}</span></label>`).join('')}</div></fieldset>
+<fieldset class="ch"><legend>Champs de la fiche</legend><p class="aide">Le premier champ sert de titre : garde-le en texte court. Ajoute autant de champs que tu veux.</p>
+<ol class="m-champs" id="m-champs">${champs.map((f) => rangChamp(f, m && m.date && f.id === m.date)).join('')}</ol>
+<button type="button" class="mini" data-r="ajout">Ajouter un champ</button>
+<label class="sans-date"><input type="radio" name="f-date"${m && m.date ? '' : ' checked'}> Aucun champ ne sert de date</label></fieldset>
+${n ? `<p class="aide">Ce type sert à ${pl(n, 'casier')} : il ne peut pas être supprimé tant qu'ils l'utilisent.</p>` : ''}`;
+  ouvrirAtelier(m ? `Modifier le type · ${m.nom}` : "Nouveau type d'information", html, {
+    ok: (fd) => {
+      const nom = lu(fd, 'nom');
+      if (!nom) throw 'Donne un nom à ce type.';
+      const anciens = new Set(m ? m.champs.map((f) => f.id) : []);
+      const pris = new Set();
+      const out = [];
+      let date = '';
+      for (const r of $('#m-champs').children) {
+        const fn = r.querySelector('[name=f-nom]').value.trim();
+        if (!fn) continue;
+        const type = TYPES[r.querySelector('[name=f-type]').value] ? r.querySelector('[name=f-type]').value : 'court';
+        const id = r.dataset.fid && !pris.has(r.dataset.fid) ? r.dataset.fid : unique(slug(fn), new Set([...pris, ...anciens]));
+        pris.add(id);
+        const f = { id, nom: fn, type };
+        if (type === 'choix') {
+          f.options = r.querySelector('[name=f-opt]').value.split(',').map((s) => s.trim()).filter(Boolean);
+          if (!f.options.length) throw `Donne au moins un choix pour « ${fn} ».`;
+        }
+        if (r.querySelector('[name=f-date]').checked) date = id;
+        out.push(f);
+      }
+      if (!out.length) throw 'Ajoute au moins un champ : le premier sert de titre.';
+      if (out[0].type !== 'court') throw 'Le premier champ sert de titre : choisis « Texte court » pour lui.';
+      const style = STYLES[fd.get('style')] ? fd.get('style') : 'fiche';
+      return { k: 'modele', maj: !!m, m: { id: m ? m.id : unique(slug(nom), new Set(D.modeles.map((x) => x.id))), nom, style, date, champs: out } };
+    },
+    suppr: m && !n ? () => ({ k: 'suppr-modele', id: m.id }) : null,
+    supprLabel: 'Supprimer ce type'
+  });
+};
+
+const formReglages = () => {
+  const R = D.reglages;
+  const html = `<div class="ch"><label for="g-nom">Nom des archives</label><input id="g-nom" name="nom" value="${esc(R.nom || '')}" autocomplete="off"><p class="aide">Écrit sur la plaque, au-dessus des portes.</p></div>
+<div class="ch"><label for="g-sec">Nom de la section</label><input id="g-sec" name="section" value="${esc(R.section || '')}" autocomplete="off"></div>
+<div class="ch"><label for="g-acc">Phrase d'accueil</label><textarea id="g-acc" name="accueil" rows="2">${esc(R.accueil || '')}</textarea></div>`;
+  ouvrirAtelier('Réglages', html, {
+    ok: (fd) => {
+      const nom = lu(fd, 'nom');
+      if (!nom) throw 'Donne un nom aux archives.';
+      return { k: 'reglages', r: { nom, section: lu(fd, 'section'), accueil: lu(fd, 'accueil') } };
+    }
+  });
+};
+
+const formCorbeille = () => {
+  const html = D.corbeille.length ? `<p class="aide">Ce qui est supprimé attend ici. N'importe quel archiviste peut le remettre à sa place.</p>
+<ul class="tableau">${D.corbeille.map((t) => `<li><span><b>${esc(t.titre)}</b><br><span class="aide">${t.type === 'casier' ? `Casier, avec ${pl(t.fiches.length, 'fiche')}` : 'Fiche'} · supprimé le ${esc(heureFr(t.t))}</span></span><button type="button" class="mini" data-act="restaurer" data-ref="${esc(t.id)}">Restaurer</button></li>`).join('')}</ul>` : '<p>La corbeille est vide.</p>';
+  ouvrirAtelier('Corbeille', html, proprio && D.corbeille.length ? { suppr: () => ({ k: 'purger' }), supprLabel: 'Vider la corbeille', supprConfirm: `Confirmer : effacer pour de bon ${pl(D.corbeille.length, 'élément')}` } : {});
+};
+
+const formJournal = () => {
+  const html = D.journal.length ? `<ul class="tableau">${D.journal.map((j) => `<li><span><b>${esc(j.quoi)}</b> · ${esc(j.titre)}<br><span class="aide">${esc(heureFr(j.t))}${j.par ? ` · par ${esc(j.par)}` : ''}</span></span></li>`).join('')}</ul>` : "<p>Aucune modification pour l'instant.</p>";
+  ouvrirAtelier('Journal des modifications', html);
+};
+
+/* Les comptes : connexion, création, mode admin */
+const CLE_SESSION = 'archives-session';
+const nomCompte = (c) => (c.type === 'staff' ? c.pseudo : `${c.prenom} ${c.nom}`);
+const rang = () => (proprio ? 'propriétaire' : staff ? 'staff (HRP)' : 'archiviste');
+
+const formCompte = (mode = 'connexion', type = 'archiviste') => {
+  if (!enLigne) { signaler("La base de données n'est pas encore branchée."); return; }
+  const creer = mode === 'creation', st = type === 'staff';
+  const code = (id, nom, label, auto) => `<div class="ch"><label for="${id}">${label}</label><input id="${id}" name="${nom}" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="${auto}"></div>`;
+  const html = `<div class="onglets"><button type="button" class="mini${creer ? '' : ' fort'}" data-compte="connexion" aria-pressed="${!creer}">Se connecter</button><button type="button" class="mini${creer ? ' fort' : ''}" data-compte="creation" aria-pressed="${creer}">Créer un compte</button></div>
+<fieldset class="ch"><legend>Type de compte</legend><div class="styles">
+<label><input type="radio" name="type" value="archiviste"${st ? '' : ' checked'}><span><b>Archiviste</b>avec ton prénom et ton nom RP</span></label>
+<label><input type="radio" name="type" value="staff"${st ? ' checked' : ''}><span><b>Staff (HRP)</b>avec ton pseudo de staff</span></label></div></fieldset>
+<div class="ch" data-pour="archiviste"${st ? ' hidden' : ''}><label for="k-prenom">Prénom RP</label><input id="k-prenom" name="prenom" autocomplete="off"></div>
+<div class="ch" data-pour="archiviste"${st ? ' hidden' : ''}><label for="k-nom">Nom RP</label><input id="k-nom" name="nom" autocomplete="off"></div>
+<div class="ch" data-pour="staff"${st ? '' : ' hidden'}><label for="k-pseudo">Pseudo</label><input id="k-pseudo" name="pseudo" autocomplete="off"></div>
+${code('k-code', 'code', 'Code à 4 chiffres', creer ? 'new-password' : 'current-password')}
+${creer ? `${code('k-code2', 'code2', 'Confirme ton code', 'new-password')}<p class="aide">Ta demande part au staff, qui l'accepte ou la refuse. Tu pourras te connecter dès qu'elle sera acceptée. Note bien ton code : personne ne pourra te le redonner.</p>` : '<p class="aide">Code oublié ? Demande au staff de supprimer ton compte, puis recrée-le.</p>'}`;
+  ouvrirAtelier(creer ? 'Créer un compte' : 'Espace archivistes', html, {
+    okLabel: creer ? 'Envoyer ma demande' : 'Se connecter',
+    ok: async (fd) => {
+      const t = fd.get('type') === 'staff' ? 'staff' : 'archiviste';
+      const args = { p_type: t, p_prenom: t === 'staff' ? null : lu(fd, 'prenom'), p_nom: t === 'staff' ? null : lu(fd, 'nom'), p_pseudo: t === 'staff' ? lu(fd, 'pseudo') : null, p_code: lu(fd, 'code') };
+      if (t === 'staff' ? !args.p_pseudo : !args.p_prenom || !args.p_nom) throw t === 'staff' ? 'Indique ton pseudo.' : 'Indique ton prénom et ton nom RP.';
+      if (!/^[0-9]{4}$/.test(args.p_code)) throw 'Le code doit faire 4 chiffres.';
+      if (creer) {
+        if (lu(fd, 'code2') !== args.p_code) throw 'Les deux codes ne sont pas identiques.';
+        const d = await rpc('demander_compte', args);
+        if (d.erreur) throw d.erreur;
+        if (d.statut !== 'proprio') {
+          ouvrirAtelier('Demande envoyée', `<p>Ta demande de compte ${t === 'staff' ? 'staff (HRP)' : 'archiviste'} est partie. Dès que le staff l'aura acceptée, connecte-toi avec ${t === 'staff' ? 'ton pseudo' : 'ton prénom, ton nom'} et ton code.</p>`);
+          return null;
+        }
+      }
+      const r = await rpc('connexion', args);
+      if (r.erreur) throw r.erreur;
+      atelier.close();
+      connecter(r.jeton, r.compte);
+      bandeau(creer ? `Compte propriétaire créé. Bienvenue, ${monNom()}.` : `Bienvenue, ${monNom()}.`, [], 4000);
+      return null;
+    }
+  });
+};
+
+const formMonCompte = () => {
+  const html = `<p>${esc(monNom())} · ${rang()}</p>
+<button type="button" class="mini" data-act="deconnexion">Se déconnecter</button>
+<h3 class="sous">Changer mon code</h3>
+<div class="ch"><label for="c-ancien">Code actuel</label><input id="c-ancien" name="ancien" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
+<div class="ch"><label for="c-nouveau">Nouveau code à 4 chiffres</label><input id="c-nouveau" name="nouveau" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>`;
+  ouvrirAtelier('Mon compte', html, {
+    okLabel: 'Changer mon code',
+    ok: async (fd) => {
+      const n = lu(fd, 'nouveau');
+      if (!/^[0-9]{4}$/.test(n)) throw 'Le nouveau code doit faire 4 chiffres.';
+      const r = await rpc('changer_code', { p_jeton: jeton, p_ancien: lu(fd, 'ancien'), p_nouveau: n });
+      if (r.erreur) throw r.erreur;
+      atelier.close();
+      bandeau('Code changé.', [], 3000);
+      return null;
+    }
+  });
+};
+
+const formAdmin = async () => {
+  let r;
+  try { r = await rpc('lister_comptes', { p_jeton: jeton }); } catch (e) { signaler(e.message); return; }
+  if (r.erreur) { signaler(r.erreur); return; }
+  const cs = r.comptes || [];
+  const typeDe = (c) => (c.proprio ? 'propriétaire' : c.type === 'staff' ? 'staff (HRP)' : 'archiviste');
+  const decide = (c) => !c.proprio && (c.type !== 'staff' || proprio);
+  const btn = (c, d, txt, cls = 'mini') => `<button type="button" class="${cls}" data-act="decider" data-ref="${esc(c.id)}" data-decision="${d}">${txt}</button>`;
+  const ligne = (c, boutons) => `<li><span><b>${esc(nomCompte(c))}</b> · ${typeDe(c)}<br><span class="aide">Demande du ${esc(heureFr(new Date(c.cree).getTime()))}</span></span>${decide(c) ? `<span class="barre">${boutons}</span>` : c.proprio ? '' : '<span class="aide">Décision du propriétaire</span>'}</li>`;
+  const att = cs.filter((c) => c.statut === 'attente'), act = cs.filter((c) => c.statut === 'accepte'), ref = cs.filter((c) => c.statut === 'refuse');
+  const liste = (xs, f) => `<ul class="tableau">${xs.map(f).join('')}</ul>`;
+  const html = `<p class="aide">Le staff accepte ou refuse les demandes de compte archiviste. Seul le propriétaire décide des comptes staff.</p>
+<h3 class="sous">Demandes en attente (${att.length})</h3>${att.length ? liste(att, (c) => ligne(c, btn(c, 'accepte', 'Accepter', 'mini fort') + btn(c, 'refuse', 'Refuser', 'mini danger'))) : '<p class="aide">Aucune demande pour le moment.</p>'}
+<h3 class="sous">Comptes actifs (${act.length})</h3>${liste(act, (c) => ligne(c, btn(c, 'refuse', "Retirer l'accès", 'mini danger')))}
+${ref.length ? `<h3 class="sous">Refusés ou désactivés (${ref.length})</h3>${liste(ref, (c) => ligne(c, btn(c, 'accepte', 'Réactiver') + btn(c, 'supprime', 'Supprimer', 'mini danger')))}<p class="aide">Supprimer un compte libère son nom : la personne peut le recréer, par exemple après un code oublié.</p>` : ''}
+${proprio ? `<h3 class="sous">Importer les archives</h3><p class="aide">Colle ici les données copiées depuis l'ancien site, avec son bouton « Exporter les archives ». Elles remplacent tout le contenu actuel.</p><div class="ch"><label for="imp">Données des archives</label><textarea id="imp" name="import" rows="4"></textarea></div>` : ''}`;
+  ouvrirAtelier('Mode admin', html, proprio ? {
+    okLabel: 'Importer',
+    ok: async (fd) => {
+      const t = lu(fd, 'import');
+      if (!t) throw "Colle d'abord les données à importer.";
+      let X;
+      try { X = JSON.parse(t); } catch (e) { throw "Ces données ne sont pas lisibles : recopie-les depuis l'ancien site."; }
+      if (!X || !Array.isArray(X.casiers) || !Array.isArray(X.modeles)) throw 'Ces données ne ressemblent pas à des archives.';
+      normaliser(X);
+      X.journal.unshift({ op: nid('op'), t: Date.now(), quoi: 'Archives importées', titre: "depuis l'ancien site", par: monNom() });
+      const s = await rpc('enregistrer_etat', { p_jeton: jeton, p_rev: D.rev || 0, p_data: X });
+      if (s.erreur) throw s.erreur;
+      if (s.conflit) throw 'Les archives ont changé entre-temps : recharge la page et recommence.';
+      remplacer(X);
+      D.rev = s.rev;
+      atelier.close();
+      majAcces();
+      bandeau('Archives importées.', [], 4000);
+      return null;
+    }
+  } : {});
+};
+
+const majAcces = () => {
+  const haut = $('.haut');
+  for (const id of ['b-admin', 'b-compte', 'qui']) document.getElementById(id)?.remove();
+  haut.insertAdjacentHTML('afterbegin', `<button type="button" class="out" id="b-compte" data-act="compte">${peut ? esc(monNom()) : 'Espace archivistes'}</button>`);
+  if (staff) haut.insertAdjacentHTML('afterbegin', '<button type="button" class="out" id="b-admin" data-act="admin">Mode admin</button>');
+  $('#mode').hidden = !peut;
+  if (peut) {
+    $('#outils').insertAdjacentHTML('afterbegin', `<p class="qui" id="qui">Connecté : ${esc(monNom())} · ${rang()}</p>`);
+    basculer(local.get(CLE_MODE) !== '0');
+  } else {
+    edition = false;
+    document.body.classList.remove('edition');
+    $('#mode').setAttribute('aria-pressed', 'false');
+  }
+  rafraichir();
+};
+const connecter = (j, c) => {
+  jeton = j;
+  compte = c;
+  proprio = !!c.proprio;
+  staff = c.type === 'staff' || proprio;
+  peut = true;
+  local.set(CLE_SESSION, JSON.stringify({ jeton: j }));
+  majAcces();
+};
+const deconnecter = async (prevenir = true) => {
+  const j = jeton;
+  jeton = null;
+  compte = null;
+  peut = proprio = staff = false;
+  local.del(CLE_SESSION);
+  majAcces();
+  if (j && prevenir) { try { await rpc('deconnexion', { p_jeton: j }); } catch (e) { /* déjà hors ligne */ } }
+};
+
+const arme = (b, txt, go) => {
+  if (b.dataset.arme) { go(); return; }
+  const avant = b.textContent;
+  b.dataset.arme = '1';
+  b.textContent = txt;
+  setTimeout(() => { if (b.isConnected && b.dataset.arme) { delete b.dataset.arme; b.textContent = avant; } }, 5000);
+};
+
+const basculer = (on) => {
+  edition = on;
+  document.body.classList.toggle('edition', on);
+  $('#mode').setAttribute('aria-pressed', String(on));
+  local.set(CLE_MODE, on ? '1' : '0');
+};
+
+const agir = (act, b) => {
+  const r = b.dataset.ref || '';
+  if (act === 'mode') basculer(!edition);
+  else if (act === 'fiche') formFiche(r ? fiche(r) : null, b.dataset.casier || courant);
+  else if (act === 'suppr-fiche') arme(b, 'Confirmer : mettre à la corbeille', () => enregistrer({ k: 'suppr-fiche', id: r }));
+  else if (act === 'monter' || act === 'descendre') enregistrer({ k: 'bouger', id: r, sens: act === 'monter' ? -1 : 1 });
+  else if (act === 'casier') formCasier(r ? casier(r) : null, b.dataset.aile);
+  else if (act === 'aile') formAile(r ? aile(r) : null);
+  else if (act === 'types') formTypes();
+  else if (act === 'modele') formModele(r ? modele(r) : null);
+  else if (act === 'reglages') formReglages();
+  else if (act === 'corbeille') formCorbeille();
+  else if (act === 'journal') formJournal();
+  else if (act === 'restaurer') enregistrer({ k: 'restaurer', id: r });
+  else if (act === 'admin') formAdmin();
+  else if (act === 'compte') { if (peut) formMonCompte(); else formCompte(); }
+  else if (act === 'deconnexion') { atelier.close(); deconnecter(); bandeau('Déconnecté.', [], 3000); }
+  else if (act === 'decider') {
+    const go = async () => {
+      try {
+        const x = await rpc('decider_compte', { p_jeton: jeton, p_id: r, p_decision: b.dataset.decision });
+        if (x.erreur) throw new Error(x.erreur);
+        formAdmin();
+      } catch (e) { signaler(e.message); }
+    };
+    if (b.dataset.decision === 'accepte') go(); else arme(b, b.dataset.decision === 'supprime' ? 'Confirmer la suppression' : 'Confirmer', go);
+  }
+};
+
+/* Événements */
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-act]');
+  if (!b || !(peut || b.dataset.act === 'compte')) return;
+  ev.preventDefault();
+  agir(b.dataset.act, b);
+});
+meuble.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-id]');
+  if (b && !occupe) location.hash = b.dataset.id;
+});
+$('#resultats').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-voir],[data-id]');
+  if (b && !occupe) location.hash = b.dataset.voir || b.dataset.id;
+});
+$('#nav').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-aile]');
+  const s = b && document.getElementById(`aile-${b.dataset.aile}`);
+  if (s) s.scrollIntoView({ behavior: doux.matches ? 'auto' : 'smooth', block: 'start' });
+});
+let tq = 0;
+$('#q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(chercher, 120); });
+$('#signe').addEventListener('change', (ev) => local.set(CLE_SIGNE, ev.target.value.trim()));
+texte.addEventListener('submit', async (ev) => {
+  const f = ev.target.closest('[data-sceau]');
+  if (!f) return;
+  ev.preventDefault();
+  const e = fiche(f.dataset.sceau), champ = f.querySelector('input'), bouton = f.querySelector('button'), faux = f.querySelector('.faux');
+  const code = codeNet(champ.value);
+  if (!e || !e.secret || bouton.disabled) return;
+  if (!code) { faux.textContent = 'Entre le code du sceau.'; champ.focus(); return; }
+  if (!globalThis.crypto?.subtle) { faux.textContent = 'Ce navigateur ne sait pas briser les sceaux.'; return; }
+  bouton.disabled = true;
+  faux.textContent = '';
+  try {
+    const v = await desceller(e.secret, code);
+    ouverts.set(e.id, { v, code });
+    f.classList.add('oui');
+    later(() => { if (vue === e.id) montrer(e.id, true); }, 600);
+  } catch (err) {
+    bouton.disabled = false;
+    faux.textContent = "Ce n'est pas le bon code.";
+    f.classList.remove('non');
+    void f.offsetWidth;
+    f.classList.add('non');
+    champ.select();
+  }
+});
+texte.addEventListener('click', (ev) => {
+  const rs = ev.target.closest('[data-resceller]');
+  if (rs) { ouverts.delete(rs.dataset.resceller); montrer(vue, true); return; }
+  const t = ev.target.closest('[data-voir],[data-aller],[data-fermer],[data-retour]');
+  if (!t || occupe) return;
+  if (t.dataset.voir) location.hash = t.dataset.voir;
+  else if (t.dataset.aller) location.hash = t.dataset.aller;
+  else if ('retour' in t.dataset) location.hash = courant;
+  else location.hash = 'salle';
+});
+lecture.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !occupe) location.hash = 'salle'; });
+forme.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const ok = $('#at-ok');
+  if (!okFn || envoi || ok.disabled) return;
+  ok.disabled = true;
+  let op;
+  try { op = await okFn(new FormData(forme)); } catch (m) { $('#at-err').textContent = String(m?.message || m); ok.disabled = false; return; }
+  ok.disabled = false;
+  if (op) enregistrer(op);
+});
+$('#at-annuler').addEventListener('click', () => { if (!envoi) atelier.close(); });
+atelier.addEventListener('cancel', (ev) => { if (envoi) ev.preventDefault(); });
+$('#at-suppr').addEventListener('click', (ev) => {
+  const b = ev.currentTarget;
+  if (!supprFn || envoi) return;
+  if (!b.dataset.arme) { b.dataset.arme = '1'; b.textContent = b.dataset.confirm; return; }
+  enregistrer(supprFn());
+});
+$('#at-corps').addEventListener('click', (ev) => {
+  const oc = ev.target.closest('[data-compte]');
+  if (oc) { formCompte(oc.dataset.compte, forme.querySelector('[name=type]:checked')?.value); return; }
+  const b = ev.target.closest('[data-r]');
+  if (!b) return;
+  const ol = $('#m-champs');
+  if (b.dataset.r === 'ajout') { ol.insertAdjacentHTML('beforeend', rangChamp({ type: 'court' }, false)); ol.lastElementChild.querySelector('input').focus(); return; }
+  const r = b.closest('.r-champ');
+  if (b.dataset.r === 'moins') { const v = r.nextElementSibling || r.previousElementSibling; r.remove(); (v ? v.querySelector('input') : $('[data-r=ajout]')).focus(); }
+  else if (b.dataset.r === 'haut' && r.previousElementSibling) { r.previousElementSibling.before(r); b.focus(); }
+  else if (b.dataset.r === 'bas' && r.nextElementSibling) { r.nextElementSibling.after(r); b.focus(); }
+});
+$('#at-corps').addEventListener('change', (ev) => {
+  if (ev.target.name === 'f-type') ev.target.closest('.r-champ').querySelector('.opt').hidden = ev.target.value !== 'choix';
+  if (ev.target.name === 'type' && ev.target.type === 'radio') for (const el of document.querySelectorAll('#at-corps [data-pour]')) el.hidden = el.dataset.pour !== ev.target.value;
+  if (ev.target.name === 'acces' && $('#ch-code')) $('#ch-code').hidden = ev.target.value !== 'Scellé';
+});
+$('#entrer').addEventListener('click', () => entrer(true));
+$('#sceau').addEventListener('click', () => entrer(true));
+$('#refermer').addEventListener('click', refermer);
+addEventListener('hashchange', () => route(true));
+
+/* Au chargement : les archives depuis la base, puis la session enregistrée */
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || !enLigne || envoi || atelier.open) return;
+  try {
+    const l = await lireEtat();
+    if (l.rev !== D.rev && l.data && Object.keys(l.data).length) {
+      remplacer(l.data);
+      D.rev = l.rev;
+      rafraichir();
+      if (courant && !casier(courant)) location.hash = 'salle';
+    }
+  } catch (e) { /* hors ligne : on garde ce qu'on a */ }
+});
+const navi = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+rapide = navi?.type === 'reload';
+const demarrer = async () => {
+  if (enLigne) {
+    try { await recharger(); } catch (e) { bandeau("Impossible de joindre les archives : affichage d'une copie hors ligne.", [], 8000); }
+  }
+  rendreSalle();
+  route(false);
+  if (!enLigne) { majAcces(); return; }
+  let s = null;
+  try { s = JSON.parse(local.get(CLE_SESSION) || 'null'); } catch (e) { s = null; }
+  if (s && s.jeton) {
+    try {
+      const r = await rpc('moi', { p_jeton: s.jeton });
+      if (r.compte) { connecter(s.jeton, r.compte); return; }
+    } catch (e) { /* hors ligne */ }
+    local.del(CLE_SESSION);
+  }
+  majAcces();
+};
+demarrer();
+}
+</script>
+</body>
+</html>
